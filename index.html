@@ -1215,6 +1215,8 @@
 
         /* ============================================================
            5. WEB AUDIO DSP PIPELINE + SMOOTH FADE-IN / FADE-OUT
+              (Optimized for background playback: playback buffer,
+               lighter 2.0s reverb impulse, and true FX bypass)
         ============================================================ */
         let audioCtx = null;
         let sourceNode = null;
@@ -1222,6 +1224,9 @@
         let lowpassFilter = null;
         let bassEQ = null;
         let pannerNode = null;
+        let fxSplitPoint = null;
+        let fxConnected = false;
+        let fxDisconnectTimer = null;
         let dryGain = null;
         let convolverNode = null;
         let delaySend = null;
@@ -1240,7 +1245,7 @@
         const FADE_IN_SEC = 0.45;
         const FADE_OUT_SEC = 0.70;
 
-        function createStereoImpulse(ctx, duration = 3.0, decay = 2.6) {
+        function createStereoImpulse(ctx, duration = 2.0, decay = 2.4) {
           const rate = ctx.sampleRate;
           const length = Math.floor(rate * duration);
           const buffer = ctx.createBuffer(2, length, rate);
@@ -1254,6 +1259,33 @@
           return buffer;
         }
 
+        function setFxGraphConnected(shouldConnect) {
+          if (!audioCtx || !fxSplitPoint || !convolverNode || !delaySend || !wetGain || !headroomGain) return;
+          if (fxDisconnectTimer !== null) {
+            clearTimeout(fxDisconnectTimer);
+            fxDisconnectTimer = null;
+          }
+
+          if (shouldConnect) {
+            if (!fxConnected) {
+              fxSplitPoint.connect(convolverNode);
+              fxSplitPoint.connect(delaySend);
+              wetGain.connect(headroomGain);
+              fxConnected = true;
+            }
+          } else if (fxConnected) {
+            fxDisconnectTimer = setTimeout(() => {
+              fxDisconnectTimer = null;
+              if (state.space === 'pure' && !state.reverbOn && fxConnected) {
+                try { fxSplitPoint.disconnect(convolverNode); } catch (e) {}
+                try { fxSplitPoint.disconnect(delaySend); } catch (e) {}
+                try { wetGain.disconnect(headroomGain); } catch (e) {}
+                fxConnected = false;
+              }
+            }, 220);
+          }
+        }
+
         function initAudioGraph() {
           if (audioCtx) {
             if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
@@ -1261,7 +1293,11 @@
           }
           try {
             const Ctx = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new Ctx();
+            try {
+              audioCtx = new Ctx({ latencyHint: 'playback' });
+            } catch (optErr) {
+              audioCtx = new Ctx();
+            }
 
             sourceNode = audioCtx.createMediaElementSource(audio);
             preGain = audioCtx.createGain();
@@ -1282,7 +1318,7 @@
             dryGain.gain.value = 1.0;
 
             convolverNode = audioCtx.createConvolver();
-            convolverNode.buffer = createStereoImpulse(audioCtx, 3.0, 2.5);
+            convolverNode.buffer = createStereoImpulse(audioCtx, 2.0, 2.4);
 
             delaySend = audioCtx.createGain();
             delaySend.gain.value = 0.0;
@@ -1319,22 +1355,20 @@
             preGain.connect(lowpassFilter);
             lowpassFilter.connect(bassEQ);
 
-            const splitPoint = pannerNode ? (bassEQ.connect(pannerNode), pannerNode) : bassEQ;
+            fxSplitPoint = pannerNode ? (bassEQ.connect(pannerNode), pannerNode) : bassEQ;
 
-            splitPoint.connect(dryGain);
+            fxSplitPoint.connect(dryGain);
             dryGain.connect(headroomGain);
 
-            splitPoint.connect(convolverNode);
+            // Internal FX sub-chain (only attached to main path when FX/Echo is active)
             convolverNode.connect(wetGain);
-
-            splitPoint.connect(delaySend);
             delaySend.connect(delayNode);
             delayNode.connect(delayDamping);
             delayDamping.connect(feedbackGain);
             feedbackGain.connect(delayNode);
             delayNode.connect(wetGain);
+            fxConnected = false;
 
-            wetGain.connect(headroomGain);
             headroomGain.connect(limiterNode);
             limiterNode.connect(analyserNode);
             analyserNode.connect(audioCtx.destination);
@@ -1412,6 +1446,11 @@
             return;
           }
 
+          const needsFx = state.space !== 'pure' || state.reverbOn;
+          if (needsFx) {
+            setFxGraphConnected(true);
+          }
+
           const now = audioCtx.currentTime;
           let lpFreq = 20000;
           let bassDb = 0;
@@ -1456,6 +1495,10 @@
             pannerNode.pan.cancelScheduledValues(now);
             pannerNode.pan.setValueAtTime(pannerNode.pan.value, now);
             pannerNode.pan.linearRampToValueAtTime(0, now + 0.15);
+          }
+
+          if (!needsFx) {
+            setFxGraphConnected(false);
           }
 
           updateFxBadge();
