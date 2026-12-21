@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VØID" />
+  <title>VØID</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Official SoundCloud Widget API -->
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #050505;
+      --bg-obsidian: #0a0a0a;
+      --silver: #c8ccd4;
+      --muted: #8a8f98;
+      --pure-white: #ffffff;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #030303;
+      color: var(--silver);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Mobile-First Shell */
+    .app-shell {
+      width: 100%;
+      height: 100dvh;
+      background-color: var(--bg-void);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 500px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100dvh;
+        padding: 16px;
+        background: radial-gradient(circle at 50% 0%, #151619 0%, #030303 70%);
+      }
+      .app-shell {
+        max-width: 440px;
+        height: min(880px, calc(100dvh - 32px));
+        border-radius: 38px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 36px 90px rgba(0, 0, 0, 0.94), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+    }
+
+    /* True Liquid Glass Navigation Bar */
+    .liquid-glass-nav {
+      background: rgba(14, 14, 16, 0.34);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+        0 14px 38px rgba(0, 0, 0, 0.58);
+    }
+
+    .liquid-glass-mini {
+      background: rgba(14, 14, 16, 0.38);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    .liquid-bubble {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 4px 16px rgba(0, 0, 0, 0.22);
+      transition: transform 0.42s cubic-bezier(0.22, 1.16, 0.36, 1);
+    }
+
+    /* Monochrome Living Temperature */
+    .track-heated {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.065) 0%, rgba(10, 10, 10, 0.82) 100%);
+      box-shadow: 0 0 26px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .track-normal {
+      border: 1px solid rgba(200, 204, 212, 0.08);
+      background: rgba(10, 10, 10, 0.72);
+    }
+    .track-cooling {
+      border: 1px solid rgba(138, 143, 152, 0.14);
+      background: rgba(10, 10, 10, 0.42);
+      opacity: 0.48;
+    }
+
+    /* Obsession Card */
+    .obsession-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(10, 10, 10, 0.94) 62%, rgba(200, 204, 212, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 255, 255, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Transport Active Glow */
+    .transport-active {
+      color: #ffffff !important;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+    }
+
+    .pressable {
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+      cursor: pointer;
+    }
+    .pressable:active {
+      transform: scale(0.94);
+    }
+
+    /* Bottom Sheet with Swipe-Down Support */
+    .sheet-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0s linear 0.26s;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.26s ease, visibility 0s linear 0s;
+    }
+    .sheet-panel {
+      transform: translateY(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+    .sheet-panel.dragging {
+      transition: none !important;
+    }
+
+    /* Scrubber */
+    .scrubber-container {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .scrubber-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(200, 204, 212, 0.18);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      transition: height 0.16s ease;
+    }
+    .scrubber-container:hover .scrubber-track,
+    .scrubber-container.dragging .scrubber-track {
+      height: 6px;
+    }
+    .scrubber-fill {
+      height: 100%;
+      background: #ffffff;
+      border-radius: 999px;
+      width: 0%;
+      position: relative;
+      z-index: 2;
+    }
+    .scrubber-loop-range {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.32);
+      z-index: 1;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Ash Dissolve Animation */
+    @keyframes ashBurn {
+      0% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px) brightness(1); }
+      40% { opacity: 0.72; transform: scale(1.01) translateY(-2px); filter: blur(1px) brightness(1.5) contrast(1.4); }
+      100% { opacity: 0; transform: scale(0.92) translateY(-16px); filter: blur(9px) brightness(0.25); }
+    }
+    .ash-burning {
+      animation: ashBurn 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      pointer-events: none;
+    }
+
+    /* Range Slider */
+    input[type="range"].void-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: rgba(200, 204, 212, 0.22);
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].void-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #050505;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-pill {
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0.28s;
+    }
+    .toast-pill.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Native Audio Engine -->
+    <audio id="audio-engine" preload="metadata" crossorigin="anonymous"></audio>
+
+    <!-- Hidden SoundCloud Widget Host -->
+    <div id="sc-hidden-host" class="fixed -left-[9999px] -top-[9999px] w-[300px] h-[166px] opacity-0 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Hidden SoundCloud Playlist Extractor Host -->
+    <div id="sc-import-host" class="fixed -left-[9999px] -top-[9999px] w-[300px] h-[166px] opacity-0 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Hidden Backup JSON Import Input -->
+    <input type="file" id="backup-import-input" accept=".json,application/json" class="hidden" />
+
+    <!-- ==================== MAIN SCROLLABLE VIEWPORT ==================== -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar relative z-10" style="padding-top: var(--safe-top);">
+
+      <!-- TAB 1: LIBRARY -->
+      <section id="view-library" class="tab-view px-5 pt-6 pb-48">
+        <header class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-2.5 select-none">
+            <!-- Saturn-Slash Ø Mark -->
+            <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="27" stroke="#C8CCD4" stroke-width="7.2" />
+              <path d="M9 91 L47 47 L91 9 L53 53 Z" fill="#FFFFFF" />
+            </svg>
+            <span class="font-editorial text-[26px] font-semibold tracking-[0.16em] text-white leading-none">VØID</span>
+          </div>
+
+          <button id="btn-open-add" type="button" class="pressable w-9 h-9 rounded-full bg-[#0a0a0a] border border-white/[0.15] flex items-center justify-center text-white hover:bg-white/[0.08]" aria-label="Add">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </header>
+
+        <!-- Obsession Slot -->
+        <div id="obsession-slot" class="hidden mb-6"></div>
+
+        <!-- Playlists Filter Strip -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-4 pb-0.5">
+          <div id="playlist-pills" class="flex items-center gap-1.5"></div>
+          <button id="btn-new-playlist-pill" type="button" class="pressable shrink-0 px-3 py-1.5 rounded-full bg-[#0a0a0a] border border-white/[0.12] text-[11.5px] text-[#c8ccd4] hover:text-white">+</button>
+        </div>
+
+        <!-- Search + Working Sort -->
+        <div class="flex items-center gap-2 mb-4">
+          <div class="relative flex-1">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[#8a8f98] pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="library-search" type="text" autocomplete="off" class="w-full bg-[#0a0a0a] border border-white/[0.09] rounded-xl pl-8 pr-3 py-2 text-[12.5px] text-white placeholder-[#8a8f98] focus:outline-none focus:border-white/[0.24]" data-i18n-placeholder="searchPlaceholder" placeholder="Поиск..." />
+          </div>
+          <select id="library-sort" class="bg-[#0a0a0a] border border-white/[0.09] rounded-xl px-2.5 py-2 text-[11.5px] text-[#c8ccd4] focus:outline-none focus:border-white/[0.24]">
+            <option value="date" data-i18n="sortDate">По дате</option>
+            <option value="title" data-i18n="sortTitle">А–Я</option>
+            <option value="artist" data-i18n="sortArtist">Исполнитель</option>
+            <option value="plays" data-i18n="sortPlays">Прослушивания</option>
+          </select>
+        </div>
+
+        <!-- Active Playlist Controls -->
+        <div id="active-playlist-bar" class="hidden items-center justify-between mb-3 px-1">
+          <span id="active-playlist-name" class="font-editorial text-[19px] text-white truncate"></span>
+          <div class="flex items-center gap-3 shrink-0">
+            <button id="btn-rename-active-pl" type="button" class="pressable text-[11px] text-[#c8ccd4] hover:text-white" data-i18n="plRename">Переименовать</button>
+            <button id="btn-delete-active-pl" type="button" class="pressable text-[11px] text-[#8a8f98] hover:text-white" data-i18n="plDelete">Удалить</button>
+          </div>
+        </div>
+
+        <!-- Track List -->
+        <div id="library-track-list" class="space-y-2"></div>
+
+        <!-- Refined Empty State -->
+        <div id="library-empty" class="hidden py-20 text-center flex flex-col items-center">
+          <svg width="42" height="42" viewBox="0 0 100 100" fill="none" class="mb-4 opacity-35">
+            <circle cx="50" cy="50" r="27" stroke="#C8CCD4" stroke-width="5.5" />
+            <path d="M9 91 L47 47 L91 9 L53 53 Z" fill="#FFFFFF" />
+          </svg>
+          <p class="font-editorial italic text-[20px] text-[#c8ccd4] mb-5" data-i18n="emptyLibrary">Тишина. Добавьте свой первый трек.</p>
+          <button id="btn-empty-add" type="button" class="pressable px-5 py-2.5 rounded-full bg-white text-[#050505] text-[12.5px] font-medium tracking-wide" data-i18n="addTrackBtn">Добавить трек</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: PLAYER (AIRY FULL-SCREEN STAGE) -->
+      <section id="view-player" class="tab-view hidden px-6 pt-5 pb-36 min-h-full flex flex-col justify-between relative">
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 30%, rgba(200,204,212,0.065) 0%, rgba(5,5,5,0) 64%);"></div>
+
+        <!-- Top Resonance & Manifest -->
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <div class="w-9 h-9 flex items-center justify-center opacity-50">
+            <svg width="18" height="18" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="27" stroke="#C8CCD4" stroke-width="7.2" />
+              <path d="M9 91 L47 47 L91 9 L53 53 Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <p id="resonance-phrase" class="font-editorial italic text-[14.5px] text-[#c8ccd4] text-center flex-1 px-1 leading-snug"></p>
+          <button id="btn-open-manifest" type="button" class="pressable w-9 h-9 rounded-full flex items-center justify-center text-[#c8ccd4] hover:text-white shrink-0" aria-label="Manifest">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="7" y1="8" x2="17" y2="8"></line><line x1="7" y1="12" x2="13" y2="12"></line><circle cx="15.5" cy="15.5" r="1.5"></circle></svg>
+          </button>
+        </div>
+
+        <!-- Aura Core / Cover Stage -->
+        <div class="relative z-10 flex-1 flex flex-col items-center justify-center py-4 min-h-[245px]">
+          <div id="visual-stage" class="relative w-[244px] h-[244px] sm:w-[264px] sm:h-[264px] flex items-center justify-center cursor-pointer select-none">
+            <canvas id="aura-canvas" class="w-full h-full block"></canvas>
+            <div id="cover-stage" class="hidden w-[232px] h-[232px] rounded-[20px] overflow-hidden border border-white/[0.14] shadow-[0_24px_60px_rgba(0,0,0,0.85)] bg-[#0a0a0a]"></div>
+          </div>
+        </div>
+
+        <!-- Track Info, Scrubber & 5-Button Transport -->
+        <div class="relative z-10 space-y-4">
+          <div class="text-center px-2">
+            <h2 id="full-title" class="font-editorial text-[29px] font-medium text-white truncate leading-tight">—</h2>
+            <p id="full-artist" class="text-[13px] text-[#c8ccd4] truncate mt-0.5 tracking-wide"></p>
+          </div>
+
+          <!-- Scrubber -->
+          <div>
+            <div id="scrubber" class="scrubber-container">
+              <div id="scrubber-track" class="scrubber-track">
+                <div id="scrubber-loop-range" class="scrubber-loop-range"></div>
+                <div id="scrubber-fill" class="scrubber-fill"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between font-mono-tech text-[10.5px] text-[#c8ccd4]/80 mt-0.5">
+              <span id="time-current">0:00</span>
+              <span id="active-fx-badge" class="text-[9.5px] tracking-[0.14em] uppercase text-white/85"></span>
+              <span id="time-total">0:00</span>
+            </div>
+          </div>
+
+          <!-- 5-Button Balanced Transport Row: Shuffle | Prev | Play/Pause | Next | Repeat -->
+          <div class="flex items-center justify-between px-1 pt-1">
+            <!-- Shuffle -->
+            <button id="btn-shuffle" type="button" class="pressable w-10 h-10 flex items-center justify-center text-[#8a8f98] hover:text-white transition-all" aria-label="Shuffle">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+            </button>
+
+            <!-- Previous -->
+            <button id="btn-prev" type="button" class="pressable w-11 h-11 flex items-center justify-center text-[#c8ccd4] hover:text-white" aria-label="Previous">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+
+            <!-- Play / Pause -->
+            <button id="btn-full-play" type="button" class="pressable w-16 h-16 rounded-full bg-white text-[#050505] flex items-center justify-center shadow-[0_0_32px_rgba(255,255,255,0.22)]" aria-label="Play/Pause"></button>
+
+            <!-- Next -->
+            <button id="btn-next" type="button" class="pressable w-11 h-11 flex items-center justify-center text-[#c8ccd4] hover:text-white" aria-label="Next">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+
+            <!-- Repeat (Off -> All -> One) -->
+            <button id="btn-repeat" type="button" class="pressable relative w-10 h-10 flex items-center justify-center text-[#8a8f98] hover:text-white transition-all" aria-label="Repeat">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              <span id="repeat-one-badge" class="hidden absolute top-1.5 right-1 font-mono-tech text-[8.5px] font-semibold bg-white text-[#050505] rounded-full w-3.5 h-3.5 flex items-center justify-center leading-none">1</span>
+            </button>
+          </div>
+
+          <!-- Minimal Utility Row -->
+          <div class="flex items-center justify-around pt-3 border-t border-white/[0.08]">
+            <button id="btn-pin-obsession" type="button" class="pressable flex flex-col items-center gap-1 text-[#c8ccd4] hover:text-white transition-colors">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span class="text-[9.5px] tracking-wide" data-i18n="btnObsession">Обсессия</span>
+            </button>
+
+            <button id="btn-open-fx" type="button" class="pressable flex flex-col items-center gap-1 text-[#c8ccd4] hover:text-white transition-colors">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+              <span class="text-[9.5px] tracking-wide" data-i18n="btnEffects">Пространства</span>
+            </button>
+
+            <button id="btn-add-to-pl" type="button" class="pressable flex flex-col items-center gap-1 text-[#c8ccd4] hover:text-white transition-colors">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"></path></svg>
+              <span class="text-[9.5px] tracking-wide" data-i18n="btnPlaylist">В плейлист</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: THE ABYSS (БЕЗДНА) -->
+      <section id="view-abyss" class="tab-view hidden px-5 pt-6 pb-48">
+        <header class="mb-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-editorial text-[28px] font-medium tracking-wide text-white" data-i18n="abyssTitle">Бездна</h2>
+            <span id="abyss-count" class="font-mono-tech text-[11px] text-[#8a8f98] px-2.5 py-1 rounded-full border border-white/[0.08]">0</span>
+          </div>
+          <p class="font-editorial italic text-[15px] text-[#c8ccd4]/75 mt-1" data-i18n="abyssSubtitle">Треки, пропущенные трижды подряд, остывают здесь.</p>
+        </header>
+
+        <div id="abyss-list" class="space-y-2.5"></div>
+        <div id="abyss-empty" class="hidden py-20 text-center">
+          <p class="font-editorial italic text-[18px] text-[#8a8f98]" data-i18n="abyssEmpty">Бездна пуста.</p>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS (CLEAN, MINIMAL) -->
+      <section id="view-settings" class="tab-view hidden px-5 pt-6 pb-48">
+        <header class="mb-6">
+          <h2 class="font-editorial text-[28px] font-medium tracking-wide text-white" data-i18n="settingsTitle">Настройки</h2>
+        </header>
+
+        <div class="space-y-6">
+          <div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8a8f98] px-1 mb-2" data-i18n="langGroup">ЯЗЫК / LANGUAGE</div>
+            <div class="p-1 rounded-2xl bg-[#0a0a0a] border border-white/[0.09] grid grid-cols-2 gap-1">
+              <button type="button" data-lang="ru" class="lang-btn pressable py-2.5 rounded-xl text-[13px] font-medium transition-all">Русский</button>
+              <button type="button" data-lang="en" class="lang-btn pressable py-2.5 rounded-xl text-[13px] font-medium transition-all">English</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8a8f98] px-1 mb-2" data-i18n="dataGroup">АРХИВ</div>
+            <div class="rounded-2xl bg-[#0a0a0a] border border-white/[0.09] divide-y divide-white/[0.06] overflow-hidden">
+              <button id="btn-export-json" type="button" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03]">
+                <span class="text-[13.5px] text-[#c8ccd4]" data-i18n="exportJson">Экспорт резервной копии</span>
+                <svg class="text-[#8a8f98]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </button>
+              <button id="btn-import-json" type="button" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03]">
+                <span class="text-[13.5px] text-[#c8ccd4]" data-i18n="importJson">Импорт резервной копии</span>
+                <svg class="text-[#8a8f98]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FLOATING LIQUID GLASS DOCK ==================== -->
+    <div class="fixed sm:absolute bottom-0 left-0 right-0 z-30 pointer-events-none px-4" style="padding-bottom: max(16px, var(--safe-bottom));">
+      <!-- Translucent Mini-Player -->
+      <div id="mini-player" class="hidden pointer-events-auto liquid-glass-mini rounded-[22px] mb-2.5 overflow-hidden relative">
+        <div class="flex items-center justify-between px-3 py-2.5 gap-3">
+          <div id="mini-player-tap" class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+            <div id="mini-cover" class="w-10 h-10 rounded-[12px] overflow-hidden shrink-0 bg-[#0a0a0a] border border-white/[0.1]"></div>
+            <div class="min-w-0 flex-1">
+              <div id="mini-title" class="font-editorial text-[17px] font-medium text-white truncate leading-tight"></div>
+              <div id="mini-artist" class="text-[11.5px] text-[#c8ccd4] truncate"></div>
+            </div>
+          </div>
+          <button id="mini-play-btn" type="button" class="pressable w-9 h-9 rounded-full bg-white/[0.12] border border-white/[0.16] flex items-center justify-center text-white shrink-0" aria-label="Play/Pause"></button>
+        </div>
+        <div class="h-[2px] w-full bg-white/[0.08]">
+          <div id="mini-progress-bar" class="h-full bg-white w-0 transition-[width] duration-150"></div>
+        </div>
+      </div>
+
+      <!-- True Liquid Glass Bottom Navigation -->
+      <nav class="pointer-events-auto liquid-glass-nav rounded-[34px] p-1.5 relative">
+        <div class="grid grid-cols-4 relative">
+          <div id="nav-pill" class="liquid-bubble absolute top-0 bottom-0 left-0 w-1/4 rounded-[28px] pointer-events-none"></div>
+
+          <button type="button" data-tab="library" class="nav-btn relative z-10 flex flex-col items-center justify-center py-2 text-white transition-colors cursor-pointer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+            <span class="text-[9.5px] font-medium mt-1 tracking-wide" data-i18n="tabLibrary">Библиотека</span>
+          </button>
+
+          <button type="button" data-tab="player" class="nav-btn relative z-10 flex flex-col items-center justify-center py-2 text-[#c8ccd4] transition-colors cursor-pointer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
+            <span class="text-[9.5px] font-medium mt-1 tracking-wide" data-i18n="tabPlayer">Плеер</span>
+          </button>
+
+          <button type="button" data-tab="abyss" class="nav-btn relative z-10 flex flex-col items-center justify-center py-2 text-[#c8ccd4] transition-colors cursor-pointer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <span class="text-[9.5px] font-medium mt-1 tracking-wide" data-i18n="tabAbyss">Бездна</span>
+          </button>
+
+          <button type="button" data-tab="settings" class="nav-btn relative z-10 flex flex-col items-center justify-center py-2 text-[#c8ccd4] transition-colors cursor-pointer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span class="text-[9.5px] font-medium mt-1 tracking-wide" data-i18n="tabSettings">Настройки</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ==================== SWIPE-DOWN BOTTOM SHEET ==================== -->
+    <div id="sheet-backdrop" class="sheet-backdrop fixed sm:absolute inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end">
+      <div id="sheet-panel" class="sheet-panel w-full bg-[#0a0a0a] border-t border-white/[0.15] rounded-t-[28px] max-h-[88%] flex flex-col overflow-hidden" style="padding-bottom: max(20px, var(--safe-bottom));">
+        <div id="sheet-handle-zone" class="pt-3 pb-2.5 flex justify-center shrink-0 cursor-grab active:cursor-grabbing">
+          <div class="w-11 h-1 rounded-full bg-[#c8ccd4]/40"></div>
+        </div>
+        <div id="sheet-content" class="px-5 pb-2 overflow-y-auto no-scrollbar"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="toast-pill fixed sm:absolute bottom-28 left-1/2 z-[60] max-w-[90%] px-4 py-2.5 rounded-full liquid-glass-nav text-[12px] font-medium text-white text-center whitespace-nowrap truncate"></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        'use strict';
+
+        /* ============================================================
+           0. INLINE SATURN-SLASH FAVICON, TOUCH ICON & MANIFEST
+        ============================================================ */
+        (function injectBrandIconsAndManifest() {
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#050505"/><circle cx="50" cy="50" r="26" fill="none" stroke="#C8CCD4" stroke-width="6.8"/><path d="M12 88 L47 47 L88 12 L53 53 Z" fill="#FFFFFF"/></svg>`;
+          const iconUri = 'data:image/svg+xml,' + encodeURIComponent(svg);
+
+          ['icon', 'apple-touch-icon'].forEach(rel => {
+            const link = document.createElement('link');
+            link.rel = rel;
+            if (rel === 'icon') link.type = 'image/svg+xml';
+            link.href = iconUri;
+            document.head.appendChild(link);
+          });
+
+          const manifestObj = {
+            name: 'VØID',
+            short_name: 'VØID',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#050505',
+            theme_color: '#050505',
+            icons: [{ src: iconUri, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }]
+          };
+          const manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifestObj));
+          document.head.appendChild(manifestLink);
+        })();
+
+        /* ============================================================
+           1. I18N (RU / EN) — ZERO MIDDOTS, ZERO JARGON, RICH RESONANCE
+        ============================================================ */
+        const I18N = {
+          ru: {
+            tabLibrary: 'Библиотека',
+            tabPlayer: 'Плеер',
+            tabAbyss: 'Бездна',
+            tabSettings: 'Настройки',
+            allTracks: 'Все треки',
+            searchPlaceholder: 'Поиск...',
+            sortDate: 'По дате',
+            sortTitle: 'А–Я',
+            sortArtist: 'Исполнитель',
+            sortPlays: 'Прослушивания',
+            emptyLibrary: 'Тишина. Добавьте свой первый трек.',
+            addTrackBtn: 'Добавить трек',
+            obsessionTag: 'ОБСЕССИЯ',
+            playsCount: (n) => `${n} просл.`,
+            abyssTitle: 'Бездна',
+            abyssSubtitle: 'Треки, пропущенные трижды подряд, остывают здесь.',
+            abyssEmpty: 'Бездна пуста.',
+            restoreBtn: 'Вернуть',
+            burnBtn: 'Сжечь',
+            settingsTitle: 'Настройки',
+            langGroup: 'ЯЗЫК / LANGUAGE',
+            dataGroup: 'АРХИВ',
+            exportJson: 'Экспорт резервной копии',
+            importJson: 'Импорт резервной копии',
+            btnObsession: 'Обсессия',
+            btnEffects: 'Пространства',
+            btnPlaylist: 'В плейлист',
+            addTrackTitle: 'Добавить музыку',
+            editTrackTitle: 'Редактировать трек',
+            tabUploadDevice: 'Файлы',
+            tabSoundCloud: 'SoundCloud',
+            pickAudioBtn: 'Выбрать аудиофайлы',
+            filesSelected: (n) => `Выбрано файлов: ${n}`,
+            titleLabel: 'Название',
+            artistLabel: 'Исполнитель',
+            urlLabel: 'Ссылка на трек, плейлист или список ссылок',
+            urlPlaceholder: 'Вставьте одну ссылку, плейлист или несколько ссылок с новой строки...',
+            coverLabel: 'Обложка (необязательно)',
+            addBtn: 'Сохранить',
+            saveBtn: 'Сохранить',
+            cancelBtn: 'Отмена',
+            importingPlaylist: 'Загрузка плейлиста...',
+            importedCount: (n) => `Добавлено треков: ${n}`,
+            fxTitle: 'Пространства и Эффекты',
+            spacesLabel: 'ПРОСТРАНСТВА',
+            spacePure: 'Чистый',
+            spaceClub: 'За стеной клуба',
+            space8d: '8D-орбита',
+            spaceCathedral: 'Пустой собор',
+            spaceHighway: 'Ночная трасса',
+            slowedLabel: 'СКОРОСТЬ И ЭХО',
+            speedLabel: 'Скорость',
+            reverbToggle: 'Эхо',
+            scFxNotice: 'Пространства и эхо применяются к трекам, загруженным с устройства.',
+            abLoopLabel: 'ПЕТЛЯ A–B',
+            setA: 'Точка A',
+            setB: 'Точка B',
+            clearLoop: 'Сброс',
+            manifestTitle: 'Карточка-манифест «На лоб»',
+            manifestQuotes: [
+              'Текущая обсессия',
+              'Без слов',
+              'На повторе до рассвета'
+            ],
+            customCaptionPlaceholder: 'Своя подпись...',
+            includeTimecode: 'Показать таймкод A–B',
+            downloadPng: 'Сохранить PNG',
+            menuObsession: 'В Обсессию',
+            menuEdit: 'Редактировать',
+            menuAddPlaylist: 'В плейлист',
+            menuManifest: 'Карточка-манифест',
+            menuToAbyss: 'В Бездну',
+            menuDelete: 'Удалить',
+            plCreateTitle: 'Новый плейлист',
+            plRenameTitle: 'Переименовать плейлист',
+            plNamePlaceholder: 'Название плейлиста',
+            plAddTitle: 'Добавить в плейлист',
+            plEmpty: 'Плейлистов пока нет.',
+            plRename: 'Переименовать',
+            plDelete: 'Удалить',
+            toastAdded: 'Трек добавлен',
+            toastSaved: 'Изменения сохранены',
+            toastToAbyss: 'Трек остыл и ушёл в Бездну',
+            toastRestored: 'Возвращено в библиотеку',
+            toastBurned: 'Сожжено навсегда',
+            toastObsessionSet: 'Закреплено в Обсессию',
+            toastExported: 'Архив сохранён',
+            toastImported: 'Архив импортирован',
+            toastShuffleOn: 'Случайный порядок включён',
+            toastShuffleOff: 'Случайный порядок выключен',
+            toastRepeatAll: 'Повтор списка',
+            toastRepeatOne: 'Повтор одного трека',
+            toastRepeatOff: 'Повтор выключен',
+            unknownArtist: 'Неизвестный',
+            resNight: 'Ночной ритуал. Дай этому звучать.',
+            resObsession: 'Ты глубоко в этом треке. Петля замкнута.',
+            resSlowed: 'Время замедлилось. Дыши.',
+            resPaused: 'Зеркало застыло в ожидании.',
+            resDefault: 'Только ты и звук. Вне системы.'
+          },
+          en: {
+            tabLibrary: 'Library',
+            tabPlayer: 'Player',
+            tabAbyss: 'Abyss',
+            tabSettings: 'Settings',
+            allTracks: 'All Tracks',
+            searchPlaceholder: 'Search...',
+            sortDate: 'Date Added',
+            sortTitle: 'Title A–Z',
+            sortArtist: 'Artist',
+            sortPlays: 'Play Count',
+            emptyLibrary: 'Silence. Add your first track.',
+            addTrackBtn: 'Add Track',
+            obsessionTag: 'OBSESSION',
+            playsCount: (n) => `${n} plays`,
+            abyssTitle: 'The Abyss',
+            abyssSubtitle: 'Tracks skipped three times in a row cool down here.',
+            abyssEmpty: 'The Abyss is empty.',
+            restoreBtn: 'Restore',
+            burnBtn: 'Burn',
+            settingsTitle: 'Settings',
+            langGroup: 'LANGUAGE / ЯЗЫК',
+            dataGroup: 'ARCHIVE',
+            exportJson: 'Export Backup',
+            importJson: 'Import Backup',
+            btnObsession: 'Obsession',
+            btnEffects: 'Spaces',
+            btnPlaylist: 'Playlist',
+            addTrackTitle: 'Add Music',
+            editTrackTitle: 'Edit Track',
+            tabUploadDevice: 'Files',
+            tabSoundCloud: 'SoundCloud',
+            pickAudioBtn: 'Choose Audio Files',
+            filesSelected: (n) => `Files selected: ${n}`,
+            titleLabel: 'Title',
+            artistLabel: 'Artist',
+            urlLabel: 'Track URL, Playlist URL, or multiple URLs',
+            urlPlaceholder: 'Paste a track link, playlist link, or multiple links line by line...',
+            coverLabel: 'Cover URL (optional)',
+            addBtn: 'Save',
+            saveBtn: 'Save',
+            cancelBtn: 'Cancel',
+            importingPlaylist: 'Importing playlist...',
+            importedCount: (n) => `Tracks added: ${n}`,
+            fxTitle: 'Spaces & Effects',
+            spacesLabel: 'SPACES',
+            spacePure: 'Clean',
+            spaceClub: 'Behind Club Wall',
+            space8d: '8D Orbit',
+            spaceCathedral: 'Empty Cathedral',
+            spaceHighway: 'Night Highway',
+            slowedLabel: 'SPEED & ECHO',
+            speedLabel: 'Speed',
+            reverbToggle: 'Echo',
+            scFxNotice: 'Spaces and echo apply to tracks uploaded from your device.',
+            abLoopLabel: 'A–B LOOP',
+            setA: 'Set A',
+            setB: 'Set B',
+            clearLoop: 'Clear',
+            manifestTitle: 'Manifest Card',
+            manifestQuotes: [
+              'Current obsession',
+              'No words',
+              'On repeat until dawn'
+            ],
+            customCaptionPlaceholder: 'Custom caption...',
+            includeTimecode: 'Include A–B timecode',
+            downloadPng: 'Save PNG',
+            menuObsession: 'Pin as Obsession',
+            menuEdit: 'Edit',
+            menuAddPlaylist: 'Add to Playlist',
+            menuManifest: 'Manifest Card',
+            menuToAbyss: 'Send to Abyss',
+            menuDelete: 'Delete',
+            plCreateTitle: 'New Playlist',
+            plRenameTitle: 'Rename Playlist',
+            plNamePlaceholder: 'Playlist name',
+            plAddTitle: 'Add to Playlist',
+            plEmpty: 'No playlists yet.',
+            plRename: 'Rename',
+            plDelete: 'Delete',
+            toastAdded: 'Track added',
+            toastSaved: 'Changes saved',
+            toastToAbyss: 'Track cooled down into the Abyss',
+            toastRestored: 'Restored to Library',
+            toastBurned: 'Burned permanently',
+            toastObsessionSet: 'Pinned as Obsession',
+            toastExported: 'Backup exported',
+            toastImported: 'Archive imported',
+            toastShuffleOn: 'Shuffle enabled',
+            toastShuffleOff: 'Shuffle disabled',
+            toastRepeatAll: 'Repeat all',
+            toastRepeatOne: 'Repeat one',
+            toastRepeatOff: 'Repeat off',
+            unknownArtist: 'Unknown',
+            resNight: 'Late night ritual. Let it bleed.',
+            resObsession: 'You’re deep into this one. Loop locked.',
+            resSlowed: 'Time slowed down. Breathe.',
+            resPaused: 'The mirror is still.',
+            resDefault: 'Just you and the sound. Off the grid.'
+          }
+        };
+
+        /* ============================================================
+           2. PERSISTENT AUDIO STORAGE
+        ============================================================ */
+        const DB_NAME = 'VOID_VaultDB';
+        const DB_STORE = 'blobs';
+        let dbPromise = null;
+        const localBlobUrlCache = {};
+
+        function openVaultDB() {
+          if (dbPromise) return dbPromise;
+          dbPromise = new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          return dbPromise;
+        }
+
+        async function saveBlob(id, blob) {
+          const db = await openVaultDB();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            tx.objectStore(DB_STORE).put(blob, id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+
+        async function getBlob(id) {
+          const db = await openVaultDB();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(DB_STORE, 'readonly');
+            const req = tx.objectStore(DB_STORE).get(id);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async function deleteBlob(id) {
+          try {
+            const db = await openVaultDB();
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            tx.objectStore(DB_STORE).delete(id);
+          } catch (e) {}
+        }
+
+        /* ============================================================
+           3. STATE & PERSISTENCE (CLEAN EMPTY START)
+        ============================================================ */
+        const STORAGE_KEY = 'void_vault_state';
+
+        const state = {
+          lang: 'ru',
+          activeTab: 'library',
+          sortBy: 'date',
+          searchQuery: '',
+          activePlaylistId: null,
+          tracks: [],
+          playlists: [],
+          obsessionId: null,
+          currentTrackId: null,
+          isPlaying: false,
+          shuffle: false,
+          repeatMode: 'off', // 'off' | 'all' | 'one'
+          visualMode: 'aura',
+          space: 'pure',
+          speed: 1.0,
+          reverbOn: false,
+          loopA: null,
+          loopB: null
+        };
+
+        let shuffleHistory = [];
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const p = JSON.parse(raw);
+              state.lang = p.lang === 'en' ? 'en' : 'ru';
+              state.tracks = Array.isArray(p.tracks) ? p.tracks : [];
+              state.playlists = Array.isArray(p.playlists) ? p.playlists : [];
+              state.obsessionId = p.obsessionId || null;
+              state.currentTrackId = p.currentTrackId || null;
+              state.sortBy = p.sortBy || 'date';
+              state.shuffle = Boolean(p.shuffle);
+              state.repeatMode = ['off', 'all', 'one'].includes(p.repeatMode) ? p.repeatMode : 'off';
+            }
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              lang: state.lang,
+              tracks: state.tracks,
+              playlists: state.playlists,
+              obsessionId: state.obsessionId,
+              currentTrackId: state.currentTrackId,
+              sortBy: state.sortBy,
+              shuffle: state.shuffle,
+              repeatMode: state.repeatMode
+            }));
+          } catch (e) {}
+        }
+
+        /* ============================================================
+           4. HELPERS & ICONS
+        ============================================================ */
+        const $ = (id) => document.getElementById(id);
+        const audio = $('audio-engine');
+
+        function t(key, ...args) {
+          const val = I18N[state.lang][key];
+          return typeof val === 'function' ? val(...args) : (val || key);
+        }
+
+        function escapeHtml(s) {
+          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function formatTime(sec) {
+          if (!isFinite(sec) || sec < 0) return '0:00';
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function isSoundCloudUrl(url) {
+          return /^https?:\/\/(www\.|m\.|on\.)?soundcloud\.com\//i.test((url || '').trim());
+        }
+
+        function isSoundCloudPlaylistUrl(url) {
+          return /soundcloud\.com\/[^/]+\/(sets|likes)\b/i.test((url || '').trim());
+        }
+
+        function normalizeSoundCloudUrl(url) {
+          const raw = (url || '').trim();
+          if (!isSoundCloudUrl(raw)) return raw;
+          try {
+            const u = new URL(raw);
+            u.protocol = 'https:';
+            if (u.hostname === 'm.soundcloud.com' || u.hostname === 'www.soundcloud.com') {
+              u.hostname = 'soundcloud.com';
+            }
+            u.search = '';
+            u.hash = '';
+            return u.toString().replace(/\/+$/, '');
+          } catch (e) {
+            return raw.split('?')[0].split('#')[0];
+          }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+          const el = $('toast');
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        const PLAY_SM = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:1px;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+        const PAUSE_SM = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>`;
+        const PLAY_LG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+        const PAUSE_LG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>`;
+
+        function renderCoverThumb(track, size = 'sm') {
+          const saturnFallback = `
+            <div class="w-full h-full flex items-center justify-center bg-[#0a0a0a]">
+              <svg width="${size === 'lg' ? 60 : 20}" height="${size === 'lg' ? 60 : 20}" viewBox="0 0 100 100" fill="none" opacity="0.6">
+                <circle cx="50" cy="50" r="26" stroke="#C8CCD4" stroke-width="6"/>
+                <path d="M12 88 L47 47 L88 12 L53 53 Z" fill="#FFFFFF"/>
+              </svg>
+            </div>`;
+          if (!track || !track.cover) return saturnFallback;
+          return `<img src="${escapeHtml(track.cover)}" alt="" class="w-full h-full object-cover grayscale-[20%]" onerror="this.outerHTML=\`${saturnFallback.replace(/"/g, '&quot;')}\`" />`;
+        }
+
+        /* ============================================================
+           5. WEB AUDIO DSP PIPELINE (AUDIBLE ECHO/REVERB & SPACES)
+           source -> preGain -> lowpassFilter -> bassEQ -> panner
+             -> dryGain -> masterGain
+             -> convolver -> wetGain -> masterGain
+             -> delaySend -> delayNode (0.28s) <-> dampingLP (2400Hz) -> feedbackGain (0.35)
+                -> delayNode -> wetGain -> masterGain
+           masterGain -> analyser -> destination
+        ============================================================ */
+        let audioCtx = null;
+        let sourceNode = null;
+        let preGain = null;
+        let lowpassFilter = null;
+        let bassEQ = null;
+        let pannerNode = null;
+        let dryGain = null;
+        let convolverNode = null;
+        let delaySend = null;
+        let delayNode = null;
+        let delayDamping = null;
+        let feedbackGain = null;
+        let wetGain = null;
+        let masterGain = null;
+        let analyserNode = null;
+        let freqData = null;
+        let orbitPhase = 0;
+
+        function createStereoImpulse(ctx, duration = 3.0, decay = 2.6) {
+          const rate = ctx.sampleRate;
+          const length = Math.floor(rate * duration);
+          const buffer = ctx.createBuffer(2, length, rate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = buffer.getChannelData(ch);
+            for (let i = 0; i < length; i++) {
+              const env = Math.pow(1 - i / length, decay);
+              data[i] = (Math.random() * 2 - 1) * env;
+            }
+          }
+          return buffer;
+        }
+
+        function initAudioGraph() {
+          if (audioCtx) {
+            if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+            return;
+          }
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+
+            sourceNode = audioCtx.createMediaElementSource(audio);
+            preGain = audioCtx.createGain();
+            preGain.gain.value = 1.0;
+
+            lowpassFilter = audioCtx.createBiquadFilter();
+            lowpassFilter.type = 'lowpass';
+            lowpassFilter.frequency.value = 20000;
+
+            bassEQ = audioCtx.createBiquadFilter();
+            bassEQ.type = 'lowshelf';
+            bassEQ.frequency.value = 90;
+            bassEQ.gain.value = 0;
+
+            pannerNode = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+
+            dryGain = audioCtx.createGain();
+            dryGain.gain.value = 1.0;
+
+            // Reverb Convolver (3.0s stereo exponential decay)
+            convolverNode = audioCtx.createConvolver();
+            convolverNode.buffer = createStereoImpulse(audioCtx, 3.0, 2.5);
+
+            // Spatial Feedback Delay Loop (0.28s, feedback 0.35, damping 2400Hz)
+            delaySend = audioCtx.createGain();
+            delaySend.gain.value = 0.0;
+
+            delayNode = audioCtx.createDelay(1.0);
+            delayNode.delayTime.value = 0.28;
+
+            delayDamping = audioCtx.createBiquadFilter();
+            delayDamping.type = 'lowpass';
+            delayDamping.frequency.value = 2400;
+
+            feedbackGain = audioCtx.createGain();
+            feedbackGain.gain.value = 0.35;
+
+            wetGain = audioCtx.createGain();
+            wetGain.gain.value = 0.0;
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 1.0;
+
+            analyserNode = audioCtx.createAnalyser();
+            analyserNode.fftSize = 256;
+            analyserNode.smoothingTimeConstant = 0.82;
+            freqData = new Uint8Array(analyserNode.frequencyBinCount);
+
+            // Wire serial chain
+            sourceNode.connect(preGain);
+            preGain.connect(lowpassFilter);
+            lowpassFilter.connect(bassEQ);
+
+            const splitPoint = pannerNode ? (bassEQ.connect(pannerNode), pannerNode) : bassEQ;
+
+            // Dry path
+            splitPoint.connect(dryGain);
+            dryGain.connect(masterGain);
+
+            // Convolver wet path
+            splitPoint.connect(convolverNode);
+            convolverNode.connect(wetGain);
+
+            // Delay feedback wet path
+            splitPoint.connect(delaySend);
+            delaySend.connect(delayNode);
+            delayNode.connect(delayDamping);
+            delayDamping.connect(feedbackGain);
+            feedbackGain.connect(delayNode);
+            delayNode.connect(wetGain);
+
+            // Master -> Analyser -> Destination
+            wetGain.connect(masterGain);
+            masterGain.connect(analyserNode);
+            analyserNode.connect(audioCtx.destination);
+
+            applyAudioEffects();
+          } catch (e) {
+            console.error(e);
+          }
+        }
+
+        function applyAudioEffects() {
+          // Ensure AudioContext is alive when effects are toggled
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+
+          // Speed & Pitch Preservation
+          const effectiveSpeed = (state.space === 'highway' && state.speed === 1.0) ? 0.90 : state.speed;
+          audio.playbackRate = effectiveSpeed;
+          if ('preservesPitch' in audio) audio.preservesPitch = false;
+          if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = false;
+          if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = false;
+
+          if (!audioCtx) {
+            updateFxBadge();
+            updateResonancePhrase();
+            return;
+          }
+
+          const now = audioCtx.currentTime;
+          let lpFreq = 20000;
+          let bassDb = 0;
+          let targetWet = state.reverbOn ? 0.72 : 0.0;
+          let targetDelay = state.reverbOn ? 0.45 : 0.0;
+
+          if (state.space === 'club') {
+            lpFreq = 320;
+            bassDb = 8.0;
+            targetWet = Math.max(targetWet, 0.22);
+          } else if (state.space === '8d') {
+            targetWet = Math.max(targetWet, 0.30);
+            targetDelay = Math.max(targetDelay, 0.18);
+          } else if (state.space === 'cathedral') {
+            lpFreq = 8200;
+            targetWet = Math.max(targetWet, 0.85);
+            targetDelay = Math.max(targetDelay, 0.35);
+          } else if (state.space === 'highway') {
+            lpFreq = 10500;
+            bassDb = 5.0;
+            targetWet = Math.max(targetWet, 0.42);
+            targetDelay = Math.max(targetDelay, 0.22);
+          }
+
+          lowpassFilter.frequency.cancelScheduledValues(now);
+          lowpassFilter.frequency.setValueAtTime(lowpassFilter.frequency.value, now);
+          lowpassFilter.frequency.linearRampToValueAtTime(lpFreq, now + 0.12);
+
+          bassEQ.gain.cancelScheduledValues(now);
+          bassEQ.gain.setValueAtTime(bassEQ.gain.value, now);
+          bassEQ.gain.linearRampToValueAtTime(bassDb, now + 0.12);
+
+          wetGain.gain.cancelScheduledValues(now);
+          wetGain.gain.setValueAtTime(wetGain.gain.value, now);
+          wetGain.gain.linearRampToValueAtTime(targetWet, now + 0.15);
+
+          delaySend.gain.cancelScheduledValues(now);
+          delaySend.gain.setValueAtTime(delaySend.gain.value, now);
+          delaySend.gain.linearRampToValueAtTime(targetDelay, now + 0.15);
+
+          if (pannerNode && state.space !== '8d') {
+            pannerNode.pan.cancelScheduledValues(now);
+            pannerNode.pan.setValueAtTime(pannerNode.pan.value, now);
+            pannerNode.pan.linearRampToValueAtTime(0, now + 0.15);
+          }
+
+          updateFxBadge();
+          updateResonancePhrase();
+        }
+
+        function updateFxBadge() {
+          const parts = [];
+          if (state.space !== 'pure') {
+            const map = { club: 'CLUB WALL', '8d': '8D ORBIT', cathedral: 'CATHEDRAL', highway: 'HIGHWAY' };
+            parts.push(map[state.space]);
+          }
+          if (state.speed !== 1.0) parts.push(`${state.speed.toFixed(2)}×`);
+          if (state.reverbOn && state.space === 'pure') parts.push('ECHO');
+          if (state.loopA !== null && state.loopB !== null) parts.push('A–B');
+          $('active-fx-badge').textContent = parts.join(' / ');
+        }
+
+        /* ============================================================
+           6. DUAL PLAYBACK ENGINE (HTML5 + SOUNDCLOUD WIDGET)
+        ============================================================ */
+        let activeEngine = 'html5';
+        let scWidget = null;
+        let scReadyPromise = null;
+        let scLoadedUrl = '';
+        let scDurationSec = 0;
+        let scCurrentSec = 0;
+        let scPendingZeroReset = false;
+        let lastLoadedTrackId = null;
+        let countedPlayForSession = false;
+        let isDraggingScrubber = false;
+
+        function resetProgressUI() {
+          scCurrentSec = 0;
+          $('scrubber-fill').style.width = '0%';
+          $('mini-progress-bar').style.width = '0%';
+          $('time-current').textContent = '0:00';
+        }
+
+        function buildScEmbedUrl(cleanUrl, autoPlay = true) {
+          return `https://w.soundcloud.com/player/?url=${encodeURIComponent(cleanUrl)}&auto_play=${autoPlay ? 'true' : 'false'}&visual=false&color=%23ffffff&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
+        }
+
+        function ensureSoundCloudWidget(initialUrl) {
+          if (scWidget) return Promise.resolve(scWidget);
+          if (scReadyPromise) return scReadyPromise;
+
+          scReadyPromise = new Promise((resolve, reject) => {
+            if (!window.SC || !window.SC.Widget) {
+              scReadyPromise = null;
+              reject(new Error('SC_UNAVAILABLE'));
+              return;
+            }
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (!settled) { settled = true; scReadyPromise = null; reject(new Error('SC_TIMEOUT')); }
+            }, 7000);
+
+            try {
+              const host = $('sc-hidden-host');
+              let iframe = document.getElementById('sc-widget-iframe');
+              if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.id = 'sc-widget-iframe';
+                iframe.width = '300';
+                iframe.height = '166';
+                iframe.scrolling = 'no';
+                iframe.frameBorder = 'no';
+                iframe.allow = 'autoplay; encrypted-media';
+                iframe.src = buildScEmbedUrl(initialUrl, true);
+                scLoadedUrl = initialUrl;
+                host.innerHTML = '';
+                host.appendChild(iframe);
+              }
+              const widget = window.SC.Widget(iframe);
+              widget.bind(window.SC.Widget.Events.READY, () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                scWidget = widget;
+                bindSoundCloudEvents(widget);
+                resolve(widget);
+              });
+            } catch (err) {
+              if (!settled) { settled = true; clearTimeout(timer); scReadyPromise = null; reject(err); }
+            }
+          });
+          return scReadyPromise;
+        }
+
+        function bindSoundCloudEvents(widget) {
+          widget.bind(window.SC.Widget.Events.PLAY, () => {
+            if (activeEngine !== 'soundcloud') return;
+            state.isPlaying = true;
+            updatePlayerUI();
+            widget.getDuration((ms) => {
+              if (ms > 0) {
+                scDurationSec = ms / 1000;
+                $('time-total').textContent = formatTime(scDurationSec);
+                const cur = getCurrentTrack();
+                if (cur && !cur.duration) { cur.duration = Math.round(scDurationSec); saveState(); }
+              }
+            });
+          });
+
+          widget.bind(window.SC.Widget.Events.PAUSE, () => {
+            if (activeEngine !== 'soundcloud') return;
+            state.isPlaying = false;
+            updatePlayerUI();
+          });
+
+          widget.bind(window.SC.Widget.Events.PLAY_PROGRESS, (e) => {
+            if (activeEngine !== 'soundcloud' || isDraggingScrubber) return;
+            const posMs = e.currentPosition || 0;
+
+            // One-shot reset to 0:00 on track switch without ever breaking manual scrubbing
+            if (scPendingZeroReset) {
+              scPendingZeroReset = false;
+              if (posMs > 1500) {
+                try { widget.seekTo(0); } catch (err) {}
+                resetProgressUI();
+                return;
+              }
+            }
+
+            scCurrentSec = posMs / 1000;
+            const rel = e.relativePosition || 0;
+            const pct = Math.min(100, rel * 100);
+            $('scrubber-fill').style.width = `${pct}%`;
+            $('mini-progress-bar').style.width = `${pct}%`;
+            $('time-current').textContent = formatTime(scCurrentSec);
+
+            if (!countedPlayForSession && rel >= 0.4) markTrackListened();
+
+            if (state.loopA !== null && state.loopB !== null && scCurrentSec >= state.loopB) {
+              try { widget.seekTo(state.loopA * 1000); } catch (err) {}
+            }
+          });
+
+          widget.bind(window.SC.Widget.Events.FINISH, () => {
+            if (activeEngine !== 'soundcloud') return;
+            handleTrackEnded();
+          });
+        }
+
+        // Extract all tracks from a SoundCloud Playlist URL via SC.Widget.getSounds()
+        function importSoundCloudPlaylist(playlistUrl) {
+          return new Promise((resolve, reject) => {
+            if (!window.SC || !window.SC.Widget) { reject(new Error('SC_UNAVAILABLE')); return; }
+            const host = $('sc-import-host');
+            host.innerHTML = '';
+            const iframe = document.createElement('iframe');
+            iframe.width = '300';
+            iframe.height = '166';
+            iframe.scrolling = 'no';
+            iframe.frameBorder = 'no';
+            iframe.src = buildScEmbedUrl(playlistUrl, false);
+            host.appendChild(iframe);
+
+            let done = false;
+            const timer = setTimeout(() => {
+              if (!done) { done = true; host.innerHTML = ''; reject(new Error('TIMEOUT')); }
+            }, 9000);
+
+            const w = window.SC.Widget(iframe);
+            w.bind(window.SC.Widget.Events.READY, () => {
+              w.getSounds((sounds) => {
+                if (done) return;
+                done = true;
+                clearTimeout(timer);
+                host.innerHTML = '';
+                resolve(Array.isArray(sounds) ? sounds : []);
+              });
+            });
+          });
+        }
+
+        /* ============================================================
+           7. SORTED QUEUE, SHUFFLE, REPEAT & PLAYBACK CONTROL
+        ============================================================ */
+        function getCurrentTrack() {
+          return state.tracks.find(tr => tr.id === state.currentTrackId) || null;
+        }
+
+        function getSortedActiveQueue() {
+          let list = state.tracks.filter(tr => !tr.inAbyss);
+
+          if (state.activePlaylistId) {
+            const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+            if (pl) {
+              const idSet = new Set(pl.trackIds);
+              list = list.filter(tr => idSet.has(tr.id));
+            }
+          }
+
+          if (state.searchQuery) {
+            const q = state.searchQuery.toLowerCase();
+            list = list.filter(tr =>
+              (tr.title || '').toLowerCase().includes(q) ||
+              (tr.artist || '').toLowerCase().includes(q)
+            );
+          }
+
+          const sorted = [...list];
+          if (state.sortBy === 'title') {
+            sorted.sort((a, b) => (a.title || '').localeCompare(b.title || '', state.lang, { sensitivity: 'base' }));
+          } else if (state.sortBy === 'artist') {
+            sorted.sort((a, b) => (a.artist || '').localeCompare(b.artist || '', state.lang, { sensitivity: 'base' }));
+          } else if (state.sortBy === 'plays') {
+            sorted.sort((a, b) => (Number(b.playCount) || 0) - (Number(a.playCount) || 0));
+          } else {
+            sorted.sort((a, b) => (Number(b.addedAt) || 0) - (Number(a.addedAt) || 0));
+          }
+          return sorted;
+        }
+
+        function markTrackListened() {
+          countedPlayForSession = true;
+          const tr = getCurrentTrack();
+          if (!tr) return;
+          tr.playCount = (tr.playCount || 0) + 1;
+          tr.consecutiveSkips = 0;
+          saveState();
+          renderLibrary();
+          updateResonancePhrase();
+        }
+
+        function checkSkipPenalty() {
+          const tr = getCurrentTrack();
+          if (!tr || tr.inAbyss || !state.isPlaying) return;
+          const cur = activeEngine === 'soundcloud' ? scCurrentSec : (audio.currentTime || 0);
+          const dur = activeEngine === 'soundcloud' ? scDurationSec : (audio.duration || tr.duration || 0);
+          if (dur > 0 && (cur / dur) < 0.30 && cur < 45) {
+            tr.consecutiveSkips = (tr.consecutiveSkips || 0) + 1;
+            if (tr.consecutiveSkips >= 3) {
+              tr.inAbyss = true;
+              if (state.obsessionId === tr.id) state.obsessionId = null;
+              showToast(t('toastToAbyss'));
+            }
+            saveState();
+            renderAllViews();
+          }
+        }
+
+        async function resolveTrackSrc(track) {
+          if (track.type === 'local') {
+            if (localBlobUrlCache[track.id]) return localBlobUrlCache[track.id];
+            const blob = await getBlob(track.id);
+            if (!blob) return '';
+            const url = URL.createObjectURL(blob);
+            localBlobUrlCache[track.id] = url;
+            return url;
+          }
+          return track.url;
+        }
+
+        async function playTrackById(id, autoPlay = true) {
+          const track = state.tracks.find(tr => tr.id === id);
+          if (!track) return;
+
+          const isDifferent = lastLoadedTrackId !== id;
+          if (isDifferent) {
+            if (state.currentTrackId && state.shuffle) {
+              shuffleHistory.push(state.currentTrackId);
+              if (shuffleHistory.length > 50) shuffleHistory.shift();
+            }
+            lastLoadedTrackId = id;
+            countedPlayForSession = false;
+            state.loopA = null;
+            state.loopB = null;
+            updateLoopRangeUI();
+            resetProgressUI();
+          }
+
+          state.currentTrackId = id;
+          saveState();
+
+          const isSC = track.type === 'soundcloud' || isSoundCloudUrl(track.url);
+          if (isSC) {
+            audio.pause();
+            activeEngine = 'soundcloud';
+            const cleanUrl = normalizeSoundCloudUrl(track.url);
+            scPendingZeroReset = isDifferent;
+            state.isPlaying = false;
+            updatePlayerUI();
+
+            const hadWidget = !!scWidget;
+            ensureSoundCloudWidget(cleanUrl).then((widget) => {
+              if (state.currentTrackId !== id) return;
+              scDurationSec = track.duration || 0;
+              $('time-total').textContent = formatTime(scDurationSec);
+              if (hadWidget && scLoadedUrl !== cleanUrl) {
+                scLoadedUrl = cleanUrl;
+                widget.load(cleanUrl, {
+                  auto_play: autoPlay,
+                  visual: false,
+                  color: '#ffffff',
+                  hide_related: true,
+                  show_comments: false,
+                  show_user: true,
+                  show_reposts: false,
+                  show_teaser: false,
+                  callback: () => { if (autoPlay) { try { widget.play(); } catch (e) {} } }
+                });
+              } else if (autoPlay) {
+                try { widget.play(); } catch (e) {}
+              }
+            }).catch(() => {});
+            return;
+          }
+
+          // Local HTML5 Audio
+          if (scWidget) { try { scWidget.pause(); } catch (e) {} }
+          activeEngine = 'html5';
+          scPendingZeroReset = false;
+
+          initAudioGraph();
+          const src = await resolveTrackSrc(track);
+          if (!src) return;
+
+          if (isDifferent || audio.src !== src) {
+            audio.src = src;
+            try { audio.currentTime = 0; } catch (e) {}
+          }
+          applyAudioEffects();
+
+          if (autoPlay) {
+            audio.play().then(() => {
+              state.isPlaying = true;
+              updatePlayerUI();
+            }).catch(() => {
+              state.isPlaying = false;
+              updatePlayerUI();
+            });
+          } else {
+            updatePlayerUI();
+          }
+        }
+
+        function togglePlayPause() {
+          const track = getCurrentTrack();
+          if (!track) {
+            const q = getSortedActiveQueue();
+            if (q.length > 0) playTrackById(q[0].id, true);
+            return;
+          }
+          if (track.type === 'soundcloud' || isSoundCloudUrl(track.url)) {
+            if (activeEngine !== 'soundcloud' || !scWidget) { playTrackById(track.id, true); return; }
+            if (state.isPlaying) { try { scWidget.pause(); } catch (e) {} }
+            else { try { scWidget.play(); } catch (e) {} }
+            return;
+          }
+
+          initAudioGraph();
+          if (!audio.src) { playTrackById(track.id, true); return; }
+          if (audio.paused) audio.play().catch(() => {});
+          else audio.pause();
+        }
+
+        function handleTrackEnded() {
+          // Repeat One: immediately replay current track
+          if (state.repeatMode === 'one') {
+            if (activeEngine === 'soundcloud' && scWidget) {
+              try { scWidget.seekTo(0); scWidget.play(); } catch (e) {}
+            } else {
+              audio.currentTime = 0;
+              audio.play().catch(() => {});
+            }
+            return;
+          }
+
+          const q = getSortedActiveQueue();
+          if (q.length === 0) return;
+
+          if (state.shuffle) {
+            playNextTrack(true);
+            return;
+          }
+
+          const idx = q.findIndex(tr => tr.id === state.currentTrackId);
+          const isLast = idx >= q.length - 1;
+          if (isLast && state.repeatMode === 'off') {
+            state.isPlaying = false;
+            updatePlayerUI();
+            return;
+          }
+          playNextTrack(true);
+        }
+
+        function playNextTrack(fromAutoEnd = false) {
+          if (!fromAutoEnd) checkSkipPenalty();
+          const q = getSortedActiveQueue();
+          if (q.length === 0) return;
+
+          if (state.shuffle && q.length > 1) {
+            const pool = q.filter(tr => tr.id !== state.currentTrackId);
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            playTrackById(pick.id, true);
+            return;
+          }
+
+          const idx = q.findIndex(tr => tr.id === state.currentTrackId);
+          playTrackById(q[(idx + 1) % q.length].id, true);
+        }
+
+        function playPrevTrack() {
+          const cur = activeEngine === 'soundcloud' ? scCurrentSec : audio.currentTime;
+          if (cur > 3) {
+            if (activeEngine === 'soundcloud' && scWidget) scWidget.seekTo(0);
+            else audio.currentTime = 0;
+            return;
+          }
+
+          if (state.shuffle && shuffleHistory.length > 0) {
+            const prevId = shuffleHistory.pop();
+            if (state.tracks.some(tr => tr.id === prevId && !tr.inAbyss)) {
+              playTrackById(prevId, true);
+              return;
+            }
+          }
+
+          const q = getSortedActiveQueue();
+          if (q.length === 0) return;
+          const idx = q.findIndex(tr => tr.id === state.currentTrackId);
+          playTrackById(q[idx <= 0 ? q.length - 1 : idx - 1].id, true);
+        }
+
+        audio.addEventListener('play', () => { if (activeEngine === 'html5') { state.isPlaying = true; updatePlayerUI(); } });
+        audio.addEventListener('pause', () => { if (activeEngine === 'html5') { state.isPlaying = false; updatePlayerUI(); } });
+        audio.addEventListener('loadedmetadata', () => {
+          if (activeEngine !== 'html5') return;
+          const tr = getCurrentTrack();
+          if (tr && isFinite(audio.duration) && audio.duration > 0) {
+            tr.duration = Math.round(audio.duration);
+            saveState();
+          }
+          $('time-total').textContent = formatTime(audio.duration);
+          updateLoopRangeUI();
+        });
+        audio.addEventListener('timeupdate', () => {
+          if (activeEngine !== 'html5' || isDraggingScrubber) return;
+          const cur = audio.currentTime || 0;
+          const dur = audio.duration || 0;
+          const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+          $('scrubber-fill').style.width = `${pct}%`;
+          $('mini-progress-bar').style.width = `${pct}%`;
+          $('time-current').textContent = formatTime(cur);
+          if (dur > 0) $('time-total').textContent = formatTime(dur);
+
+          if (!countedPlayForSession && dur > 0 && (cur / dur) >= 0.4) markTrackListened();
+          if (state.loopA !== null && state.loopB !== null && cur >= state.loopB) audio.currentTime = state.loopA;
+        });
+        audio.addEventListener('ended', () => { if (activeEngine === 'html5') handleTrackEnded(); });
+
+        /* ============================================================
+           8. AURA CORE + 8D ORBIT ANIMATION LOOP
+        ============================================================ */
+        const auraCanvas = $('aura-canvas');
+        const auraCtx = auraCanvas.getContext('2d');
+        let auraPhase = 0;
+
+        function resizeAuraCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = auraCanvas.getBoundingClientRect();
+          if (rect.width > 0) {
+            auraCanvas.width = rect.width * dpr;
+            auraCanvas.height = rect.height * dpr;
+            auraCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        }
+
+        function animationLoop() {
+          requestAnimationFrame(animationLoop);
+
+          // Smooth 8D Orbit panning LFO
+          if (state.isPlaying && state.space === '8d' && pannerNode && audioCtx) {
+            orbitPhase += 0.014;
+            pannerNode.pan.setValueAtTime(Math.sin(orbitPhase) * 0.9, audioCtx.currentTime);
+          }
+
+          if (state.activeTab !== 'player' || state.visualMode !== 'aura') return;
+
+          const w = auraCanvas.clientWidth;
+          const h = auraCanvas.clientHeight;
+          if (!w || !h) return;
+
+          auraCtx.clearRect(0, 0, w, h);
+          const cx = w / 2;
+          const cy = h / 2;
+          const baseR = Math.min(w, h) * 0.34;
+
+          let bass = 0;
+          let mid = 0;
+          if (state.isPlaying) {
+            if (activeEngine === 'html5' && analyserNode && freqData) {
+              analyserNode.getByteFrequencyData(freqData);
+              let bSum = 0, mSum = 0;
+              for (let i = 0; i < 10; i++) bSum += freqData[i];
+              for (let i = 10; i < 40; i++) mSum += freqData[i];
+              bass = (bSum / 10) / 255;
+              mid = (mSum / 30) / 255;
+            } else {
+              bass = 0.22 + 0.16 * Math.sin(auraPhase * 1.4);
+              mid = 0.18 + 0.12 * Math.cos(auraPhase * 1.1);
+            }
+            auraPhase += 0.022 + bass * 0.035;
+          }
+
+          const halo = auraCtx.createRadialGradient(cx, cy, baseR * 0.7, cx, cy, baseR * (1.42 + bass * 0.24));
+          halo.addColorStop(0, `rgba(255, 255, 255, ${0.13 + bass * 0.14})`);
+          halo.addColorStop(0.6, `rgba(200, 204, 212, ${0.04 + bass * 0.04})`);
+          halo.addColorStop(1, 'rgba(5, 5, 5, 0)');
+          auraCtx.fillStyle = halo;
+          auraCtx.beginPath();
+          auraCtx.arc(cx, cy, baseR * 1.65, 0, Math.PI * 2);
+          auraCtx.fill();
+
+          const points = 96;
+          auraCtx.beginPath();
+          for (let i = 0; i <= points; i++) {
+            const angle = (i / points) * Math.PI * 2;
+            const wave1 = Math.sin(angle * 3 + auraPhase) * (3 + bass * 13);
+            const wave2 = Math.cos(angle * 5 - auraPhase * 1.3) * (2 + mid * 8);
+            const r = baseR + (state.isPlaying ? wave1 + wave2 : 0);
+            const x = cx + Math.cos(angle) * r;
+            const y = cy + Math.sin(angle) * r;
+            if (i === 0) auraCtx.moveTo(x, y);
+            else auraCtx.lineTo(x, y);
+          }
+          auraCtx.closePath();
+
+          const grad = auraCtx.createRadialGradient(cx - baseR * 0.35, cy - baseR * 0.38, baseR * 0.08, cx, cy, baseR * 1.25);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.18, '#c8ccd4');
+          grad.addColorStop(0.45, '#26282e');
+          grad.addColorStop(0.82, '#0a0a0a');
+          grad.addColorStop(1, '#191a1f');
+          auraCtx.fillStyle = grad;
+          auraCtx.fill();
+
+          auraCtx.lineWidth = 1.1;
+          auraCtx.strokeStyle = `rgba(255, 255, 255, ${0.22 + bass * 0.32})`;
+          auraCtx.stroke();
+
+          auraCtx.save();
+          auraCtx.strokeStyle = `rgba(255, 255, 255, ${0.12 + mid * 0.18})`;
+          auraCtx.lineWidth = 1;
+          auraCtx.beginPath();
+          auraCtx.moveTo(cx - baseR * 0.85, cy + baseR * 0.85);
+          auraCtx.lineTo(cx + baseR * 0.85, cy - baseR * 0.85);
+          auraCtx.stroke();
+          auraCtx.restore();
+        }
+
+        /* ============================================================
+           9. RESONANCE (POETIC & ATMOSPHERIC)
+        ============================================================ */
+        function updateResonancePhrase() {
+          const tr = getCurrentTrack();
+          const hr = new Date().getHours();
+          let phrase = t('resDefault');
+
+          if (!state.isPlaying) {
+            phrase = t('resPaused');
+          } else if (state.speed < 0.96 || state.space === 'highway') {
+            phrase = t('resSlowed');
+          } else if (tr && (tr.id === state.obsessionId || (tr.playCount || 0) >= 5)) {
+            phrase = t('resObsession');
+          } else if (hr >= 0 && hr < 5) {
+            phrase = t('resNight');
+          }
+          $('resonance-phrase').textContent = phrase;
+        }
+
+        /* ============================================================
+           10. RENDERING VIEWS (ZERO DECORATIVE DOTS)
+        ============================================================ */
+        function renderObsessionSlot() {
+          const slot = $('obsession-slot');
+          const track = state.tracks.find(tr => tr.id === state.obsessionId && !tr.inAbyss);
+          if (!track || state.activePlaylistId) {
+            slot.classList.add('hidden');
+            slot.innerHTML = '';
+            return;
+          }
+          slot.classList.remove('hidden');
+          const isCurPlaying = state.currentTrackId === track.id && state.isPlaying;
+          slot.innerHTML = `
+            <div class="obsession-card rounded-[22px] p-4 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[9.5px] tracking-[0.22em] text-white/90 uppercase">${t('obsessionTag')}</span>
+                <span class="font-mono-tech text-[10px] text-[#c8ccd4]">${t('playsCount', track.playCount || 0)}</span>
+              </div>
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-[14px] overflow-hidden shrink-0 border border-white/[0.15]">
+                  ${renderCoverThumb(track)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="font-editorial text-[21px] font-medium text-white truncate leading-tight">${escapeHtml(track.title)}</div>
+                  <div class="text-[12px] text-[#c8ccd4] truncate mt-0.5">${escapeHtml(track.artist || t('unknownArtist'))}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="btn-obsession-manifest" class="pressable w-9 h-9 rounded-full bg-white/[0.06] border border-white/[0.12] flex items-center justify-center text-[#c8ccd4] hover:text-white" aria-label="Manifest">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="7" y1="8" x2="17" y2="8"></line><line x1="7" y1="12" x2="13" y2="12"></line></svg>
+                  </button>
+                  <button type="button" id="btn-obsession-play" class="pressable w-10 h-10 rounded-full bg-white text-[#050505] flex items-center justify-center">
+                    ${isCurPlaying ? PAUSE_SM : PLAY_SM}
+                  </button>
+                </div>
+              </div>
+            </div>`;
+
+          $('btn-obsession-play').addEventListener('click', () => {
+            if (state.currentTrackId === track.id) togglePlayPause();
+            else playTrackById(track.id, true);
+          });
+          $('btn-obsession-manifest').addEventListener('click', () => openManifestModal(track));
+        }
+
+        function renderPlaylistPills() {
+          const container = $('playlist-pills');
+          const pills = [{ id: null, name: t('allTracks') }, ...state.playlists];
+          container.innerHTML = pills.map(p => {
+            const active = state.activePlaylistId === p.id;
+            return `<button type="button" data-pl-filter="${p.id || ''}" class="pl-filter-pill pressable shrink-0 px-3.5 py-1.5 rounded-full text-[11.5px] font-medium border transition-all ${
+              active ? 'bg-white text-[#050505] border-white' : 'bg-[#0a0a0a] text-[#c8ccd4] border-white/[0.1]'
+            }">${escapeHtml(p.name)}</button>`;
+          }).join('');
+
+          const bar = $('active-playlist-bar');
+          if (state.activePlaylistId) {
+            const pl = state.playlists.find(x => x.id === state.activePlaylistId);
+            if (pl) {
+              bar.classList.remove('hidden');
+              bar.classList.add('flex');
+              $('active-playlist-name').textContent = pl.name;
+            }
+          } else {
+            bar.classList.add('hidden');
+            bar.classList.remove('flex');
+          }
+        }
+
+        function renderLibrary() {
+          renderObsessionSlot();
+          renderPlaylistPills();
+
+          const listEl = $('library-track-list');
+          const emptyEl = $('library-empty');
+          const tracks = getSortedActiveQueue();
+
+          if (tracks.length === 0) {
+            listEl.innerHTML = '';
+            emptyEl.classList.remove('hidden');
+            return;
+          }
+          emptyEl.classList.add('hidden');
+
+          listEl.innerHTML = tracks.map(tr => {
+            const isCur = tr.id === state.currentTrackId;
+            const isHeated = tr.id === state.obsessionId || (tr.playCount || 0) >= 5;
+            const isCooling = (tr.consecutiveSkips || 0) >= 1;
+            const tempClass = isHeated ? 'track-heated' : (isCooling ? 'track-cooling' : 'track-normal');
+            const titleColor = isCur || isHeated ? 'text-white' : (isCooling ? 'text-[#c8ccd4]/60' : 'text-[#e5e7ec]');
+
+            return `
+              <div data-track-id="${tr.id}" class="track-row ${tempClass} rounded-[16px] p-2.5 flex items-center gap-3 cursor-pointer transition-all">
+                <div class="w-11 h-11 rounded-[11px] overflow-hidden shrink-0 border ${isCur ? 'border-white/50' : 'border-white/[0.08]'}">
+                  ${renderCoverThumb(tr)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="font-editorial text-[18px] font-medium truncate leading-tight ${titleColor}">${escapeHtml(tr.title)}</div>
+                  <div class="flex items-center justify-between gap-2 mt-0.5">
+                    <span class="text-[11.5px] text-[#c8ccd4] truncate">${escapeHtml(tr.artist || t('unknownArtist'))}</span>
+                    ${(tr.playCount || 0) > 0 ? `<span class="font-mono-tech text-[9.5px] text-[#8a8f98] shrink-0">${tr.playCount}</span>` : ''}
+                  </div>
+                </div>
+                <button type="button" data-menu-id="${tr.id}" class="track-menu-btn pressable w-8 h-8 rounded-full flex items-center justify-center text-[#c8ccd4] hover:text-white shrink-0" aria-label="Menu">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line></svg>
+                </button>
+              </div>`;
+          }).join('');
+        }
+
+        function renderAbyss() {
+          const listEl = $('abyss-list');
+          const emptyEl = $('abyss-empty');
+          const abyssTracks = state.tracks.filter(tr => tr.inAbyss);
+          $('abyss-count').textContent = String(abyssTracks.length);
+
+          if (abyssTracks.length === 0) {
+            listEl.innerHTML = '';
+            emptyEl.classList.remove('hidden');
+            return;
+          }
+          emptyEl.classList.add('hidden');
+
+          listEl.innerHTML = abyssTracks.map(tr => `
+            <div id="abyss-card-${tr.id}" class="rounded-[16px] p-3.5 bg-[#0a0a0a] border border-white/[0.07] flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="font-editorial text-[17.5px] text-[#c8ccd4] truncate">${escapeHtml(tr.title)}</div>
+                <div class="text-[11px] text-[#8a8f98] truncate">${escapeHtml(tr.artist || t('unknownArtist'))}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-restore="${tr.id}" class="abyss-restore pressable px-3 py-1.5 rounded-lg bg-white/[0.07] border border-white/[0.12] text-[11px] text-white">${t('restoreBtn')}</button>
+                <button type="button" data-burn="${tr.id}" class="abyss-burn pressable px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/[0.08] text-[11px] text-[#c8ccd4] hover:text-white">${t('burnBtn')}</button>
+              </div>
+            </div>`).join('');
+
+          listEl.querySelectorAll('.abyss-restore').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const tr = state.tracks.find(x => x.id === btn.dataset.restore);
+              if (tr) {
+                tr.inAbyss = false;
+                tr.consecutiveSkips = 0;
+                saveState();
+                renderAllViews();
+                showToast(t('toastRestored'));
+              }
+            });
+          });
+
+          listEl.querySelectorAll('.abyss-burn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.burn;
+              const card = $(`abyss-card-${id}`);
+              if (card) card.classList.add('ash-burning');
+              setTimeout(() => {
+                state.tracks = state.tracks.filter(x => x.id !== id);
+                state.playlists.forEach(pl => { pl.trackIds = pl.trackIds.filter(tid => tid !== id); });
+                if (state.currentTrackId === id) {
+                  audio.pause();
+                  state.currentTrackId = null;
+                  state.isPlaying = false;
+                }
+                deleteBlob(id);
+                saveState();
+                renderAllViews();
+                updatePlayerUI();
+                showToast(t('toastBurned'));
+              }, 620);
+            });
+          });
+        }
+
+        function renderAllViews() {
+          renderLibrary();
+          renderAbyss();
+        }
+
+        function updateLoopRangeUI() {
+          const rangeEl = $('scrubber-loop-range');
+          const dur = activeEngine === 'soundcloud' ? scDurationSec : (audio.duration || 0);
+          if (state.loopA !== null && state.loopB !== null && dur > 0) {
+            rangeEl.style.left = `${(state.loopA / dur) * 100}%`;
+            rangeEl.style.width = `${Math.max(1, ((state.loopB - state.loopA) / dur) * 100)}%`;
+            rangeEl.style.display = 'block';
+          } else {
+            rangeEl.style.display = 'none';
+          }
+          updateFxBadge();
+        }
+
+        function updateTransportStateUI() {
+          $('btn-shuffle').classList.toggle('transport-active', state.shuffle);
+          $('btn-repeat').classList.toggle('transport-active', state.repeatMode !== 'off');
+          $('repeat-one-badge').classList.toggle('hidden', state.repeatMode !== 'one');
+        }
+
+        function updatePlayerUI() {
+          const track = getCurrentTrack();
+          const mini = $('mini-player');
+          updateTransportStateUI();
+
+          if (!track) {
+            mini.classList.add('hidden');
+            $('full-title').textContent = '—';
+            $('full-artist').textContent = '';
+            $('btn-full-play').innerHTML = PLAY_LG;
+            $('cover-stage').innerHTML = renderCoverThumb(null, 'lg');
+            updateResonancePhrase();
+            return;
+          }
+
+          mini.classList.toggle('hidden', state.activeTab === 'player');
+          $('mini-cover').innerHTML = renderCoverThumb(track);
+          $('mini-title').textContent = track.title;
+          $('mini-artist').textContent = track.artist || t('unknownArtist');
+          $('mini-play-btn').innerHTML = state.isPlaying ? PAUSE_SM : PLAY_SM;
+
+          $('full-title').textContent = track.title;
+          $('full-artist').textContent = track.artist || t('unknownArtist');
+          $('btn-full-play').innerHTML = state.isPlaying ? PAUSE_LG : PLAY_LG;
+          $('cover-stage').innerHTML = renderCoverThumb(track, 'lg');
+
+          const isObs = state.obsessionId === track.id;
+          $('btn-pin-obsession').classList.toggle('text-white', isObs);
+          $('btn-pin-obsession').classList.toggle('text-[#c8ccd4]', !isObs);
+
+          updateResonancePhrase();
+          renderLibrary();
+        }
+
+        /* ============================================================
+           11. SWIPE-DOWN TO DISMISS PHYSICS FOR ALL BOTTOM SHEETS
+        ============================================================ */
+        const sheetBackdrop = $('sheet-backdrop');
+        const sheetPanel = $('sheet-panel');
+        const sheetContent = $('sheet-content');
+
+        function openSheet(html) {
+          sheetContent.innerHTML = html;
+          sheetContent.scrollTop = 0;
+          sheetPanel.style.transform = '';
+          sheetBackdrop.classList.add('open');
+        }
+
+        function closeSheet() {
+          sheetPanel.classList.remove('dragging');
+          sheetPanel.style.transform = '';
+          sheetBackdrop.classList.remove('open');
+        }
+
+        sheetBackdrop.addEventListener('click', (e) => {
+          if (e.target === sheetBackdrop) closeSheet();
+        });
+
+        let dragStartY = 0;
+        let dragCurrentY = 0;
+        let dragStartTime = 0;
+        let isSheetDragging = false;
+
+        sheetPanel.addEventListener('touchstart', (e) => {
+          const onHandle = e.target.closest('#sheet-handle-zone');
+          if (!onHandle && sheetContent.scrollTop > 0) return;
+          dragStartY = e.touches[0].clientY;
+          dragCurrentY = dragStartY;
+          dragStartTime = Date.now();
+          isSheetDragging = true;
+        }, { passive: true });
+
+        sheetPanel.addEventListener('touchmove', (e) => {
+          if (!isSheetDragging) return;
+          const y = e.touches[0].clientY;
+          const dy = y - dragStartY;
+          if (dy > 0) {
+            if (e.cancelable) e.preventDefault();
+            sheetPanel.classList.add('dragging');
+            dragCurrentY = y;
+            sheetPanel.style.transform = `translateY(${dy}px)`;
+          } else {
+            isSheetDragging = false;
+            sheetPanel.classList.remove('dragging');
+            sheetPanel.style.transform = '';
+          }
+        }, { passive: false });
+
+        sheetPanel.addEventListener('touchend', () => {
+          if (!isSheetDragging) return;
+          isSheetDragging = false;
+          const dy = dragCurrentY - dragStartY;
+          const dt = Math.max(1, Date.now() - dragStartTime);
+          const velocity = dy / dt;
+
+          sheetPanel.classList.remove('dragging');
+          if (dy > 90 || velocity > 0.55) {
+            sheetPanel.style.transform = 'translateY(100%)';
+            setTimeout(() => closeSheet(), 240);
+          } else {
+            sheetPanel.style.transform = 'translateY(0)';
+            setTimeout(() => { sheetPanel.style.transform = ''; }, 340);
+          }
+        });
+
+        /* ============================================================
+           12. SHEETS: ADD (FILES / SC / PLAYLIST / BULK), EDIT, FX, MANIFEST
+        ============================================================ */
+        function readFileAsDataUrl(file) {
+          return new Promise((resolve) => {
+            const r = new FileReader();
+            r.onload = () => resolve(String(r.result || ''));
+            r.onerror = () => resolve('');
+            r.readAsDataURL(file);
+          });
+        }
+
+        function parseFilename(name) {
+          const base = name.replace(/\.[^.]+$/, '');
+          const parts = base.split(/\s*-\s*/);
+          if (parts.length >= 2) {
+            return { artist: parts[0].trim(), title: parts.slice(1).join(' - ').trim() };
+          }
+          return { artist: '', title: base.trim() };
+        }
+
+        function openAddTrackSheet() {
+          openSheet(`
+            <h3 class="font-editorial text-[23px] text-white mb-4">${t('addTrackTitle')}</h3>
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#050505] border border-white/[0.09] mb-4">
+              <button type="button" id="add-tab-device" class="py-2 rounded-lg text-[12.5px] font-medium bg-white text-[#050505]">${t('tabUploadDevice')}</button>
+              <button type="button" id="add-tab-sc" class="py-2 rounded-lg text-[12.5px] font-medium text-[#c8ccd4]">${t('tabSoundCloud')}</button>
+            </div>
+
+            <form id="panel-device" class="space-y-3">
+              <label class="pressable block w-full py-5 px-4 rounded-2xl border border-dashed border-white/[0.2] bg-[#050505] text-center cursor-pointer">
+                <input id="device-audio-input" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg,audio/*" multiple class="hidden" />
+                <div id="device-file-label" class="text-[13px] font-medium text-white">${t('pickAudioBtn')}</div>
+              </label>
+
+              <div id="single-file-fields" class="space-y-3">
+                <div>
+                  <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('titleLabel')}</label>
+                  <input id="dev-title" type="text" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13.5px] text-white focus:outline-none focus:border-white/35" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('artistLabel')}</label>
+                  <input id="dev-artist" type="text" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13.5px] text-white focus:outline-none focus:border-white/35" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('coverLabel')}</label>
+                  <div class="flex gap-2">
+                    <input id="dev-cover-url" type="url" placeholder="https://..." class="flex-1 bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2 text-[12.5px] text-white focus:outline-none focus:border-white/35" />
+                    <label class="pressable px-3 py-2 rounded-xl bg-white/[0.08] border border-white/[0.12] text-[12px] text-white flex items-center cursor-pointer shrink-0">
+                      <input id="dev-cover-file" type="file" accept="image/*" class="hidden" />
+                      <span>+</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="pressable w-full py-3 rounded-xl bg-white text-[#050505] text-[13.5px] font-medium mt-1">${t('addBtn')}</button>
+            </form>
+
+            <form id="panel-sc" class="hidden space-y-3">
+              <div>
+                <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('urlLabel')} *</label>
+                <textarea id="sc-urls" rows="3" required placeholder="${t('urlPlaceholder')}" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13px] text-white focus:outline-none focus:border-white/35 resize-none"></textarea>
+              </div>
+              <div id="sc-single-meta" class="space-y-3">
+                <div>
+                  <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('titleLabel')}</label>
+                  <input id="sc-title" type="text" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13.5px] text-white focus:outline-none focus:border-white/35" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('artistLabel')}</label>
+                  <input id="sc-artist" type="text" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13.5px] text-white focus:outline-none focus:border-white/35" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('coverLabel')}</label>
+                  <input id="sc-cover" type="url" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13.5px] text-white focus:outline-none focus:border-white/35" />
+                </div>
+              </div>
+              <button id="sc-submit-btn" type="submit" class="pressable w-full py-3 rounded-xl bg-white text-[#050505] text-[13.5px] font-medium mt-1">${t('addBtn')}</button>
+            </form>
+          `);
+
+          const tabDev = $('add-tab-device');
+          const tabSc = $('add-tab-sc');
+          const panDev = $('panel-device');
+          const panSc = $('panel-sc');
+
+          tabDev.addEventListener('click', () => {
+            tabDev.className = 'py-2 rounded-lg text-[12.5px] font-medium bg-white text-[#050505]';
+            tabSc.className = 'py-2 rounded-lg text-[12.5px] font-medium text-[#c8ccd4]';
+            panDev.classList.remove('hidden');
+            panSc.classList.add('hidden');
+          });
+          tabSc.addEventListener('click', () => {
+            tabSc.className = 'py-2 rounded-lg text-[12.5px] font-medium bg-white text-[#050505]';
+            tabDev.className = 'py-2 rounded-lg text-[12.5px] font-medium text-[#c8ccd4]';
+            panSc.classList.remove('hidden');
+            panDev.classList.add('hidden');
+          });
+
+          let selectedFiles = [];
+          let uploadedCoverDataUrl = '';
+
+          $('device-audio-input').addEventListener('change', (e) => {
+            selectedFiles = Array.from(e.target.files || []);
+            if (selectedFiles.length === 0) return;
+            if (selectedFiles.length === 1) {
+              $('device-file-label').textContent = selectedFiles[0].name;
+              $('single-file-fields').classList.remove('hidden');
+              const parsed = parseFilename(selectedFiles[0].name);
+              $('dev-title').value = parsed.title;
+              $('dev-artist').value = parsed.artist;
+            } else {
+              $('device-file-label').textContent = t('filesSelected', selectedFiles.length);
+              $('single-file-fields').classList.add('hidden');
+            }
+          });
+
+          $('dev-cover-file').addEventListener('change', async (e) => {
+            const img = e.target.files[0];
+            if (!img) return;
+            uploadedCoverDataUrl = await readFileAsDataUrl(img);
+            $('dev-cover-url').value = img.name;
+          });
+
+          panDev.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (selectedFiles.length === 0) return;
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+              const file = selectedFiles[i];
+              const id = 'loc-' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 5);
+              await saveBlob(id, file);
+              const parsed = parseFilename(file.name);
+              const title = selectedFiles.length === 1 ? ($('dev-title').value.trim() || parsed.title) : parsed.title;
+              const artist = selectedFiles.length === 1 ? ($('dev-artist').value.trim() || t('unknownArtist')) : (parsed.artist || t('unknownArtist'));
+              const coverVal = selectedFiles.length === 1 ? (uploadedCoverDataUrl || $('dev-cover-url').value.trim()) : '';
+
+              state.tracks.unshift({
+                id,
+                title,
+                artist,
+                cover: coverVal,
+                type: 'local',
+                url: '',
+                duration: 0,
+                playCount: 0,
+                consecutiveSkips: 0,
+                inAbyss: false,
+                addedAt: Date.now() + i
+              });
+            }
+            saveState();
+            renderAllViews();
+            closeSheet();
+            showToast(selectedFiles.length > 1 ? t('importedCount', selectedFiles.length) : t('toastAdded'));
+          });
+
+          $('sc-urls').addEventListener('input', async () => {
+            const lines = $('sc-urls').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            const isBulkOrPlaylist = lines.length > 1 || (lines.length === 1 && isSoundCloudPlaylistUrl(lines[0]));
+            $('sc-single-meta').classList.toggle('hidden', isBulkOrPlaylist);
+
+            if (lines.length === 1 && isSoundCloudUrl(lines[0]) && !isSoundCloudPlaylistUrl(lines[0])) {
+              try {
+                const res = await fetch(`https://soundcloud.com/oembed?format=json&url=${encodeURIComponent(normalizeSoundCloudUrl(lines[0]))}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.title && !$('sc-title').value) $('sc-title').value = data.title;
+                if (data.author_name && !$('sc-artist').value) $('sc-artist').value = data.author_name;
+                if (data.thumbnail_url && !$('sc-cover').value) $('sc-cover').value = data.thumbnail_url;
+              } catch (e) {}
+            }
+          });
+
+          panSc.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const lines = $('sc-urls').value.split(/\r?\n/).map(s => s.trim()).filter(isSoundCloudUrl);
+            if (lines.length === 0) return;
+
+            const btn = $('sc-submit-btn');
+            btn.disabled = true;
+
+            // Single SoundCloud Playlist URL -> extract all tracks automatically
+            if (lines.length === 1 && isSoundCloudPlaylistUrl(lines[0])) {
+              btn.textContent = t('importingPlaylist');
+              try {
+                const sounds = await importSoundCloudPlaylist(normalizeSoundCloudUrl(lines[0]));
+                let added = 0;
+                sounds.forEach((s, idx) => {
+                  const trackUrl = normalizeSoundCloudUrl(s.permalink_url || '');
+                  if (!trackUrl) return;
+                  state.tracks.unshift({
+                    id: 'sc-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5),
+                    title: s.title || 'SoundCloud Track',
+                    artist: (s.user && s.user.username) ? s.user.username : t('unknownArtist'),
+                    cover: (s.artwork_url || '').replace('-large', '-t500x500'),
+                    type: 'soundcloud',
+                    url: trackUrl,
+                    duration: s.duration ? Math.round(s.duration / 1000) : 0,
+                    playCount: 0,
+                    consecutiveSkips: 0,
+                    inAbyss: false,
+                    addedAt: Date.now() + idx
+                  });
+                  added++;
+                });
+                saveState();
+                renderAllViews();
+                closeSheet();
+                showToast(t('importedCount', added));
+              } catch (err) {
+                btn.disabled = false;
+                btn.textContent = t('addBtn');
+              }
+              return;
+            }
+
+            // Bulk SoundCloud URLs line by line
+            if (lines.length > 1) {
+              lines.forEach((rawUrl, idx) => {
+                const cleanUrl = normalizeSoundCloudUrl(rawUrl);
+                const slug = cleanUrl.split('/').pop() || 'SoundCloud Track';
+                state.tracks.unshift({
+                  id: 'sc-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5),
+                  title: decodeURIComponent(slug).replace(/[-_]+/g, ' '),
+                  artist: t('unknownArtist'),
+                  cover: '',
+                  type: 'soundcloud',
+                  url: cleanUrl,
+                  duration: 0,
+                  playCount: 0,
+                  consecutiveSkips: 0,
+                  inAbyss: false,
+                  addedAt: Date.now() + idx
+                });
+              });
+              saveState();
+              renderAllViews();
+              closeSheet();
+              showToast(t('importedCount', lines.length));
+              return;
+            }
+
+            // Single SoundCloud Track
+            const cleanUrl = normalizeSoundCloudUrl(lines[0]);
+            const fallbackSlug = decodeURIComponent(cleanUrl.split('/').pop() || 'SoundCloud Track').replace(/[-_]+/g, ' ');
+            state.tracks.unshift({
+              id: 'sc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              title: $('sc-title').value.trim() || fallbackSlug,
+              artist: $('sc-artist').value.trim() || t('unknownArtist'),
+              cover: $('sc-cover').value.trim(),
+              type: 'soundcloud',
+              url: cleanUrl,
+              duration: 0,
+              playCount: 0,
+              consecutiveSkips: 0,
+              inAbyss: false,
+              addedAt: Date.now()
+            });
+            saveState();
+            renderAllViews();
+            closeSheet();
+            showToast(t('toastAdded'));
+          });
+        }
+
+        function openEditTrackSheet(track) {
+          if (!track) return;
+          openSheet(`
+            <h3 class="font-editorial text-[23px] text-white mb-4">${t('editTrackTitle')}</h3>
+            <form id="edit-track-form" class="space-y-3">
+              <div>
+                <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('titleLabel')} *</label>
+                <input id="edit-title" type="text" required value="${escapeHtml(track.title)}" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13.5px] text-white focus:outline-none focus:border-white/35" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('artistLabel')}</label>
+                <input id="edit-artist" type="text" value="${escapeHtml(track.artist || '')}" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13.5px] text-white focus:outline-none focus:border-white/35" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('coverLabel')}</label>
+                <input id="edit-cover" type="url" value="${escapeHtml(track.cover && !track.cover.startsWith('data:') ? track.cover : '')}" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13.5px] text-white focus:outline-none focus:border-white/35" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="edit-cancel" class="pressable py-3 rounded-xl bg-white/[0.07] text-[#c8ccd4] text-[13px]">${t('cancelBtn')}</button>
+                <button type="submit" class="pressable py-3 rounded-xl bg-white text-[#050505] text-[13px] font-medium">${t('saveBtn')}</button>
+              </div>
+            </form>
+          `);
+          $('edit-cancel').addEventListener('click', closeSheet);
+          $('edit-track-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            track.title = $('edit-title').value.trim() || track.title;
+            track.artist = $('edit-artist').value.trim() || t('unknownArtist');
+            const newCover = $('edit-cover').value.trim();
+            if (newCover) track.cover = newCover;
+            saveState();
+            renderAllViews();
+            updatePlayerUI();
+            closeSheet();
+            showToast(t('toastSaved'));
+          });
+        }
+
+        function openFxSheet() {
+          const curTrack = getCurrentTrack();
+          const isSC = curTrack && (curTrack.type === 'soundcloud' || isSoundCloudUrl(curTrack.url));
+          const spaces = [
+            { id: 'pure', label: t('spacePure') },
+            { id: 'club', label: t('spaceClub') },
+            { id: '8d', label: t('space8d') },
+            { id: 'cathedral', label: t('spaceCathedral') },
+            { id: 'highway', label: t('spaceHighway') }
+          ];
+
+          openSheet(`
+            <h3 class="font-editorial text-[23px] text-white mb-4">${t('fxTitle')}</h3>
+            ${isSC ? `<p class="font-editorial italic text-[14px] leading-snug text-[#c8ccd4]/85 p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] mb-4">${t('scFxNotice')}</p>` : ''}
+
+            <div class="mb-5">
+              <div class="font-mono-tech text-[10px] tracking-[0.18em] text-[#8a8f98] mb-2.5">${t('spacesLabel')}</div>
+              <div class="flex flex-wrap gap-2">
+                ${spaces.map(sp => `
+                  <button type="button" data-space="${sp.id}" class="space-pill pressable px-3.5 py-2 rounded-full text-[12px] font-medium border transition-all ${
+                    state.space === sp.id ? 'bg-white text-[#050505] border-white' : 'bg-[#050505] text-[#c8ccd4] border-white/[0.12]'
+                  }">${sp.label}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="mb-5 p-3.5 rounded-2xl bg-[#050505] border border-white/[0.08] space-y-3.5">
+              <div class="font-mono-tech text-[10px] tracking-[0.18em] text-[#8a8f98]">${t('slowedLabel')}</div>
+              <div>
+                <div class="flex justify-between text-[12px] mb-1.5">
+                  <span class="text-[#c8ccd4]">${t('speedLabel')}</span>
+                  <span id="fx-speed-val" class="font-mono-tech text-white">${state.speed.toFixed(2)}×</span>
+                </div>
+                <input id="fx-speed-slider" type="range" min="0.75" max="1.25" step="0.01" value="${state.speed}" class="void-slider" />
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-[12.5px] text-[#c8ccd4]">${t('reverbToggle')}</span>
+                <button id="fx-reverb-btn" type="button" class="pressable px-4 py-1.5 rounded-full text-[11.5px] font-medium border transition-all ${
+                  state.reverbOn ? 'bg-white text-[#050505] border-white' : 'bg-transparent text-[#c8ccd4] border-white/[0.14]'
+                }">${state.reverbOn ? 'ON' : 'OFF'}</button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#050505] border border-white/[0.08]">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="font-mono-tech text-[10px] tracking-[0.18em] text-[#8a8f98]">${t('abLoopLabel')}</span>
+                <span class="font-mono-tech text-[11px] text-white">${
+                  state.loopA !== null ? `${formatTime(state.loopA)} — ${state.loopB !== null ? formatTime(state.loopB) : '...'}` : 'OFF'
+                }</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="btn-set-a" type="button" class="pressable py-2 rounded-xl bg-white/[0.07] border border-white/[0.12] text-[12px] text-white">${t('setA')}</button>
+                <button id="btn-set-b" type="button" class="pressable py-2 rounded-xl bg-white/[0.07] border border-white/[0.12] text-[12px] text-white">${t('setB')}</button>
+                <button id="btn-clear-ab" type="button" class="pressable py-2 rounded-xl bg-transparent border border-white/[0.08] text-[12px] text-[#c8ccd4]">${t('clearLoop')}</button>
+              </div>
+            </div>
+          `);
+
+          sheetContent.querySelectorAll('.space-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+              initAudioGraph();
+              state.space = btn.dataset.space;
+              applyAudioEffects();
+              openFxSheet();
+            });
+          });
+          $('fx-speed-slider').addEventListener('input', (e) => {
+            initAudioGraph();
+            state.speed = parseFloat(e.target.value);
+            $('fx-speed-val').textContent = `${state.speed.toFixed(2)}×`;
+            applyAudioEffects();
+          });
+          $('fx-reverb-btn').addEventListener('click', () => {
+            initAudioGraph();
+            state.reverbOn = !state.reverbOn;
+            applyAudioEffects();
+            openFxSheet();
+          });
+
+          const getCurTime = () => activeEngine === 'soundcloud' ? scCurrentSec : (audio.currentTime || 0);
+          $('btn-set-a').addEventListener('click', () => {
+            state.loopA = getCurTime();
+            if (state.loopB !== null && state.loopB <= state.loopA) state.loopB = null;
+            updateLoopRangeUI();
+            openFxSheet();
+          });
+          $('btn-set-b').addEventListener('click', () => {
+            const now = getCurTime();
+            if (state.loopA === null) state.loopA = 0;
+            if (now > state.loopA + 0.5) state.loopB = now;
+            updateLoopRangeUI();
+            openFxSheet();
+          });
+          $('btn-clear-ab').addEventListener('click', () => {
+            state.loopA = null;
+            state.loopB = null;
+            updateLoopRangeUI();
+            openFxSheet();
+          });
+        }
+
+        function openManifestModal(track) {
+          if (!track) return;
+          const quotes = t('manifestQuotes');
+          let selectedQuote = quotes[0];
+          let includeAb = state.loopA !== null && state.loopB !== null;
+
+          openSheet(`
+            <h3 class="font-editorial text-[23px] text-white mb-3">${t('manifestTitle')}</h3>
+            <div class="w-full aspect-[4/5] max-h-[330px] mx-auto rounded-2xl overflow-hidden border border-white/[0.14] bg-[#050505] mb-3 flex items-center justify-center">
+              <canvas id="manifest-preview" width="1080" height="1350" class="w-full h-full object-contain"></canvas>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-2.5">
+              ${quotes.map((q, i) => `<button type="button" data-q-idx="${i}" class="mf-quote-btn pressable px-3 py-1 rounded-full text-[11px] border ${i === 0 ? 'bg-white text-[#050505] border-white' : 'bg-[#050505] text-[#c8ccd4] border-white/[0.12]'}">${escapeHtml(q)}</button>`).join('')}
+            </div>
+            <input id="mf-custom-input" type="text" placeholder="${t('customCaptionPlaceholder')}" class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2 text-[12.5px] text-white mb-2.5 focus:outline-none focus:border-white/35" />
+            ${state.loopA !== null && state.loopB !== null ? `
+              <label class="flex items-center gap-2 text-[12px] text-[#c8ccd4] mb-3 cursor-pointer">
+                <input id="mf-ab-check" type="checkbox" checked class="accent-white" />
+                <span>${t('includeTimecode')} (${formatTime(state.loopA)} – ${formatTime(state.loopB)})</span>
+              </label>` : ''}
+            <button id="btn-mf-download" type="button" class="pressable w-full py-3 rounded-xl bg-white text-[#050505] text-[13px] font-medium">${t('downloadPng')}</button>
+          `);
+
+          const canvas = $('manifest-preview');
+          const ctx = canvas.getContext('2d');
+
+          function renderPoster() {
+            const W = 1080, H = 1350;
+            ctx.fillStyle = '#050505';
+            ctx.fillRect(0, 0, W, H);
+
+            const vig = ctx.createRadialGradient(W / 2, H * 0.42, 60, W / 2, H * 0.42, 740);
+            vig.addColorStop(0, 'rgba(200, 204, 212, 0.10)');
+            vig.addColorStop(0.6, 'rgba(10, 10, 10, 0.25)');
+            vig.addColorStop(1, 'rgba(5, 5, 5, 0.96)');
+            ctx.fillStyle = vig;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.strokeStyle = 'rgba(200, 204, 212, 0.22)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(56, 56, W - 112, H - 112);
+
+            ctx.save();
+            ctx.translate(W / 2, 160);
+            ctx.strokeStyle = '#C8CCD4';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(-78, 0, 20, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.moveTo(-108, 28);
+            ctx.lineTo(-80, -2);
+            ctx.lineTo(-48, -28);
+            ctx.lineTo(-76, 2);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.font = '600 42px "Cormorant Garamond", Georgia, serif';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('VØID', -34, 2);
+            ctx.restore();
+
+            const scx = W / 2, scy = 540, sr = 210;
+            const sg = ctx.createRadialGradient(scx - 70, scy - 75, 20, scx, scy, sr * 1.15);
+            sg.addColorStop(0, '#FFFFFF');
+            sg.addColorStop(0.22, '#C8CCD4');
+            sg.addColorStop(0.55, '#23252C');
+            sg.addColorStop(1, '#08080A');
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.arc(scx, scy, sr, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.beginPath();
+            ctx.moveTo(scx - 270, scy + 210);
+            ctx.lineTo(scx - 6, scy - 6);
+            ctx.lineTo(scx + 270, scy - 210);
+            ctx.lineTo(scx + 6, scy + 6);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.font = '500 76px "Cormorant Garamond", Georgia, serif';
+            const titleTxt = track.title.length > 24 ? track.title.slice(0, 23) + '…' : track.title;
+            ctx.fillText(titleTxt, W / 2, 880);
+
+            ctx.fillStyle = '#C8CCD4';
+            ctx.font = '400 30px "Inter", sans-serif';
+            ctx.fillText((track.artist || t('unknownArtist')).toUpperCase(), W / 2, 945);
+
+            ctx.fillStyle = '#8A8F98';
+            ctx.font = '400 24px "JetBrains Mono", monospace';
+            const curT = activeEngine === 'soundcloud' ? scCurrentSec : (audio.currentTime || 0);
+            const timeLabel = (includeAb && state.loopA !== null && state.loopB !== null)
+              ? `${formatTime(state.loopA)} – ${formatTime(state.loopB)}`
+              : formatTime(curT);
+            ctx.fillText(`${track.playCount || 1} SPINS   /   ${timeLabel}`, W / 2, 1020);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'italic 400 42px "Cormorant Garamond", Georgia, serif';
+            ctx.fillText(`«${selectedQuote}»`, W / 2, 1140);
+
+            ctx.fillStyle = '#8A8F98';
+            ctx.font = '400 20px "JetBrains Mono", monospace';
+            ctx.fillText(new Date().toLocaleDateString(state.lang === 'ru' ? 'ru-RU' : 'en-US'), W / 2, 1235);
+          }
+
+          renderPoster();
+
+          sheetContent.querySelectorAll('.mf-quote-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectedQuote = quotes[Number(btn.dataset.qIdx)];
+              $('mf-custom-input').value = '';
+              sheetContent.querySelectorAll('.mf-quote-btn').forEach(b => {
+                b.className = 'mf-quote-btn pressable px-3 py-1 rounded-full text-[11px] border bg-[#050505] text-[#c8ccd4] border-white/[0.12]';
+              });
+              btn.className = 'mf-quote-btn pressable px-3 py-1 rounded-full text-[11px] border bg-white text-[#050505] border-white';
+              renderPoster();
+            });
+          });
+          $('mf-custom-input').addEventListener('input', (e) => {
+            selectedQuote = e.target.value.trim() || quotes[0];
+            renderPoster();
+          });
+          if ($('mf-ab-check')) {
+            $('mf-ab-check').addEventListener('change', (e) => { includeAb = e.target.checked; renderPoster(); });
+          }
+          $('btn-mf-download').addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = `VOID-${track.title.replace(/[^a-z0-9а-яё]/gi, '_')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+          });
+        }
+
+        function openTrackMenu(trackId) {
+          const track = state.tracks.find(tr => tr.id === trackId);
+          if (!track) return;
+          openSheet(`
+            <div class="pb-3 mb-2 border-b border-white/[0.08]">
+              <div class="font-editorial text-[21px] text-white truncate">${escapeHtml(track.title)}</div>
+              <div class="text-[12px] text-[#c8ccd4] truncate">${escapeHtml(track.artist || t('unknownArtist'))}</div>
+            </div>
+            <div class="space-y-1">
+              <button data-act="obsession" class="tm-btn w-full text-left px-3 py-3 rounded-xl text-[14px] text-white hover:bg-white/[0.06]">${t('menuObsession')}</button>
+              <button data-act="edit" class="tm-btn w-full text-left px-3 py-3 rounded-xl text-[14px] text-[#c8ccd4] hover:bg-white/[0.06]">${t('menuEdit')}</button>
+              <button data-act="playlist" class="tm-btn w-full text-left px-3 py-3 rounded-xl text-[14px] text-[#c8ccd4] hover:bg-white/[0.06]">${t('menuAddPlaylist')}</button>
+              <button data-act="manifest" class="tm-btn w-full text-left px-3 py-3 rounded-xl text-[14px] text-[#c8ccd4] hover:bg-white/[0.06]">${t('menuManifest')}</button>
+              <button data-act="abyss" class="tm-btn w-full text-left px-3 py-3 rounded-xl text-[14px] text-[#8a8f98] hover:bg-white/[0.06]">${t('menuToAbyss')}</button>
+              <button data-act="delete" class="tm-btn w-full text-left px-3 py-3 rounded-xl text-[14px] text-[#8a8f98]/70 hover:bg-white/[0.06]">${t('menuDelete')}</button>
+            </div>
+          `);
+
+          sheetContent.querySelectorAll('.tm-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const act = btn.dataset.act;
+              if (act === 'obsession') {
+                state.obsessionId = track.id;
+                saveState();
+                updatePlayerUI();
+                closeSheet();
+                showToast(t('toastObsessionSet'));
+              } else if (act === 'edit') {
+                openEditTrackSheet(track);
+              } else if (act === 'playlist') {
+                openAddToPlaylistSheet(track.id);
+              } else if (act === 'manifest') {
+                openManifestModal(track);
+              } else if (act === 'abyss') {
+                track.inAbyss = true;
+                track.consecutiveSkips = 3;
+                if (state.obsessionId === track.id) state.obsessionId = null;
+                saveState();
+                renderAllViews();
+                closeSheet();
+                showToast(t('toastToAbyss'));
+              } else if (act === 'delete') {
+                state.tracks = state.tracks.filter(x => x.id !== track.id);
+                deleteBlob(track.id);
+                if (state.currentTrackId === track.id) { audio.pause(); state.currentTrackId = null; state.isPlaying = false; }
+                saveState();
+                renderAllViews();
+                updatePlayerUI();
+                closeSheet();
+              }
+            });
+          });
+        }
+
+        function openPlaylistForm(editPl = null) {
+          openSheet(`
+            <h3 class="font-editorial text-[23px] text-white mb-4">${editPl ? t('plRenameTitle') : t('plCreateTitle')}</h3>
+            <form id="pl-form" class="space-y-3">
+              <input id="pl-name-input" type="text" required value="${editPl ? escapeHtml(editPl.name) : ''}" placeholder="${t('plNamePlaceholder')}" class="w-full bg-[#050505] border border-white/[0.14] rounded-xl px-3.5 py-3 text-[14px] text-white focus:outline-none focus:border-white/35" />
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="pl-cancel" class="pressable py-3 rounded-xl bg-white/[0.06] text-[#c8ccd4] text-[13.5px]">${t('cancelBtn')}</button>
+                <button type="submit" class="pressable py-3 rounded-xl bg-white text-[#050505] text-[13.5px] font-medium">${t('saveBtn')}</button>
+              </div>
+            </form>
+          `);
+          $('pl-cancel').addEventListener('click', closeSheet);
+          $('pl-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = $('pl-name-input').value.trim();
+            if (!name) return;
+            if (editPl) editPl.name = name;
+            else state.playlists.push({ id: 'pl-' + Date.now(), name, trackIds: [] });
+            saveState();
+            renderLibrary();
+            closeSheet();
+          });
+        }
+
+        function openAddToPlaylistSheet(trackId) {
+          if (!trackId) return;
+          openSheet(`
+            <h3 class="font-editorial text-[23px] text-white mb-4">${t('plAddTitle')}</h3>
+            <div class="space-y-2 mb-3">
+              ${state.playlists.length === 0 ? `<p class="font-editorial italic text-[#c8ccd4] py-4 text-center">${t('plEmpty')}</p>` :
+                state.playlists.map(pl => `
+                  <button type="button" data-pick-pl="${pl.id}" class="pick-pl-btn pressable w-full text-left px-4 py-3 rounded-xl bg-[#050505] border border-white/[0.1] text-[14px] text-white flex justify-between">
+                    <span>${escapeHtml(pl.name)}</span>
+                    <span class="font-mono-tech text-[11px] text-[#c8ccd4]">${pl.trackIds.includes(trackId) ? '✓' : '+'}</span>
+                  </button>`).join('')}
+            </div>
+            <button id="btn-quick-new-pl" type="button" class="pressable w-full py-2.5 rounded-xl bg-white text-[#050505] text-[13px] font-medium">+ ${t('plCreateTitle')}</button>
+          `);
+          sheetContent.querySelectorAll('.pick-pl-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pl = state.playlists.find(p => p.id === btn.dataset.pickPl);
+              if (pl) {
+                if (pl.trackIds.includes(trackId)) pl.trackIds = pl.trackIds.filter(x => x !== trackId);
+                else pl.trackIds.push(trackId);
+                saveState();
+                renderLibrary();
+                closeSheet();
+                showToast(t('toastSaved'));
+              }
+            });
+          });
+          $('btn-quick-new-pl').addEventListener('click', () => openPlaylistForm());
+        }
+
+        /* ============================================================
+           13. NAVIGATION, TRANSLATIONS & EVENT WIRING
+        ============================================================ */
+        const TAB_ORDER = ['library', 'player', 'abyss', 'settings'];
+
+        function switchTab(tab) {
+          state.activeTab = tab;
+          const idx = TAB_ORDER.indexOf(tab);
+          $('nav-pill').style.transform = `translateX(${idx * 100}%)`;
+          document.querySelectorAll('.tab-view').forEach(s => s.classList.toggle('hidden', s.id !== `view-${tab}`));
+          document.querySelectorAll('.nav-btn').forEach(b => {
+            const active = b.dataset.tab === tab;
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-[#c8ccd4]', !active);
+          });
+          $('main-scroll').scrollTop = 0;
+          updatePlayerUI();
+          if (tab === 'player') setTimeout(resizeAuraCanvas, 40);
+        }
+
+        function applyTranslations() {
+          document.documentElement.lang = state.lang;
+          document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+          document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+          document.querySelectorAll('.lang-btn').forEach(btn => {
+            const active = btn.dataset.lang === state.lang;
+            btn.className = `lang-btn pressable py-2.5 rounded-xl text-[13px] font-medium transition-all ${active ? 'bg-white text-[#050505]' : 'text-[#c8ccd4]'}`;
+          });
+          renderAllViews();
+          updateResonancePhrase();
+        }
+
+        // Scrubber
+        const scrubber = $('scrubber');
+        function seekFromX(clientX) {
+          const rect = scrubber.getBoundingClientRect();
+          const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          $('scrubber-fill').style.width = `${pct * 100}%`;
+          const dur = activeEngine === 'soundcloud' ? scDurationSec : audio.duration;
+          if (isFinite(dur) && dur > 0) $('time-current').textContent = formatTime(pct * dur);
+          return pct;
+        }
+        scrubber.addEventListener('pointerdown', (e) => {
+          isDraggingScrubber = true;
+          scrubber.classList.add('dragging');
+          scrubber.setPointerCapture(e.pointerId);
+          seekFromX(e.clientX);
+        });
+        scrubber.addEventListener('pointermove', (e) => { if (isDraggingScrubber) seekFromX(e.clientX); });
+        scrubber.addEventListener('pointerup', (e) => {
+          if (!isDraggingScrubber) return;
+          const pct = seekFromX(e.clientX);
+          if (activeEngine === 'soundcloud' && scWidget && scDurationSec > 0) scWidget.seekTo(pct * scDurationSec * 1000);
+          else if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = pct * audio.duration;
+          isDraggingScrubber = false;
+          scrubber.classList.remove('dragging');
+        });
+
+        // Core Listeners
+        document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        $('btn-open-add').addEventListener('click', openAddTrackSheet);
+        $('btn-empty-add').addEventListener('click', openAddTrackSheet);
+        $('btn-new-playlist-pill').addEventListener('click', () => openPlaylistForm());
+
+        $('playlist-pills').addEventListener('click', (e) => {
+          const pill = e.target.closest('.pl-filter-pill');
+          if (!pill) return;
+          state.activePlaylistId = pill.dataset.plFilter || null;
+          renderLibrary();
+        });
+
+        $('btn-rename-active-pl').addEventListener('click', () => {
+          const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+          if (pl) openPlaylistForm(pl);
+        });
+        $('btn-delete-active-pl').addEventListener('click', () => {
+          state.playlists = state.playlists.filter(p => p.id !== state.activePlaylistId);
+          state.activePlaylistId = null;
+          saveState();
+          renderLibrary();
+        });
+
+        $('library-search').addEventListener('input', (e) => { state.searchQuery = e.target.value.trim(); renderLibrary(); });
+        $('library-sort').addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          saveState();
+          renderLibrary();
+        });
+
+        $('library-track-list').addEventListener('click', (e) => {
+          const menuBtn = e.target.closest('.track-menu-btn');
+          if (menuBtn) { e.stopPropagation(); openTrackMenu(menuBtn.dataset.menuId); return; }
+          const row = e.target.closest('.track-row');
+          if (row) playTrackById(row.dataset.trackId, true);
+        });
+
+        $('mini-player-tap').addEventListener('click', () => switchTab('player'));
+        $('mini-play-btn').addEventListener('click', (e) => { e.stopPropagation(); togglePlayPause(); });
+        $('btn-full-play').addEventListener('click', togglePlayPause);
+        $('btn-next').addEventListener('click', () => playNextTrack(false));
+        $('btn-prev').addEventListener('click', playPrevTrack);
+
+        $('btn-shuffle').addEventListener('click', () => {
+          state.shuffle = !state.shuffle;
+          saveState();
+          updateTransportStateUI();
+          showToast(state.shuffle ? t('toastShuffleOn') : t('toastShuffleOff'));
+        });
+
+        $('btn-repeat').addEventListener('click', () => {
+          const order = ['off', 'all', 'one'];
+          state.repeatMode = order[(order.indexOf(state.repeatMode) + 1) % order.length];
+          saveState();
+          updateTransportStateUI();
+          if (state.repeatMode === 'all') showToast(t('toastRepeatAll'));
+          else if (state.repeatMode === 'one') showToast(t('toastRepeatOne'));
+          else showToast(t('toastRepeatOff'));
+        });
+
+        $('visual-stage').addEventListener('click', () => {
+          state.visualMode = state.visualMode === 'aura' ? 'cover' : 'aura';
+          $('aura-canvas').classList.toggle('hidden', state.visualMode !== 'aura');
+          $('cover-stage').classList.toggle('hidden', state.visualMode !== 'cover');
+          if (state.visualMode === 'aura') resizeAuraCanvas();
+        });
+
+        $('btn-pin-obsession').addEventListener('click', () => {
+          if (!state.currentTrackId) return;
+          state.obsessionId = state.obsessionId === state.currentTrackId ? null : state.currentTrackId;
+          saveState();
+          updatePlayerUI();
+          if (state.obsessionId) showToast(t('toastObsessionSet'));
+        });
+        $('btn-open-fx').addEventListener('click', openFxSheet);
+        $('btn-add-to-pl').addEventListener('click', () => openAddToPlaylistSheet(state.currentTrackId));
+        $('btn-open-manifest').addEventListener('click', () => openManifestModal(getCurrentTrack()));
+
+        // Settings
+        document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+          state.lang = b.dataset.lang;
+          saveState();
+          applyTranslations();
+        }));
+
+        $('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ tracks: state.tracks, playlists: state.playlists, obsessionId: state.obsessionId }, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'VOID-backup.json';
+          a.click();
+          showToast(t('toastExported'));
+        });
+
+        $('btn-import-json').addEventListener('click', () => $('backup-import-input').click());
+        $('backup-import-input').addEventListener('change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const data = JSON.parse(String(r.result || '{}'));
+              if (Array.isArray(data.tracks)) state.tracks = data.tracks;
+              if (Array.isArray(data.playlists)) state.playlists = data.playlists;
+              if (data.obsessionId) state.obsessionId = data.obsessionId;
+              saveState();
+              renderAllViews();
+              updatePlayerUI();
+              showToast(t('toastImported'));
+            } catch (err) {}
+          };
+          r.readAsText(f);
+          e.target.value = '';
+        });
+
+        window.addEventListener('resize', resizeAuraCanvas);
+
+        /* ============================================================
+           14. INIT
+        ============================================================ */
+        loadState();
+        $('library-sort').value = state.sortBy;
+        applyTranslations();
+        updatePlayerUI();
+        switchTab('library');
+        resizeAuraCanvas();
+        animationLoop();
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
