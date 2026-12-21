@@ -595,6 +595,26 @@
           </div>
 
           <div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8a8f98] px-1 mb-2" data-i18n="driveGroup">GOOGLE ДИСК</div>
+            <div class="bg-[#0c0c0d] border border-white/[0.09] rounded-2xl p-4 space-y-3">
+              <div>
+                <label class="block text-[11px] text-[#c8ccd4] mb-1" data-i18n="driveApiKeyLabel">API-ключ</label>
+                <div class="relative">
+                  <input id="drive-api-key" type="password" autocomplete="off" placeholder="AIza..." class="w-full bg-[#050505] border border-white/[0.12] rounded-xl pl-3 pr-10 py-2.5 text-[13px] text-white placeholder-[#8a8f98]/60 focus:outline-none focus:border-white/35" />
+                  <button id="btn-toggle-drive-key" type="button" class="pressable absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-[#8a8f98] hover:text-white" aria-label="Show/Hide API key">
+                    <svg id="drive-eye-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <button id="btn-drive-save-key" type="button" class="pressable flex-1 py-2.5 rounded-xl bg-white text-[#050505] text-[12.5px] font-medium" data-i18n="driveSaveKeyBtn">Сохранить ключ</button>
+                <button id="btn-drive-unlink" type="button" class="pressable px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.12] text-[12.5px] text-[#c8ccd4] hover:text-white" data-i18n="driveUnlinkBtn">Отвязать</button>
+              </div>
+              <p id="drive-key-status" class="text-[11px] text-[#8a8f98] leading-snug min-h-[14px]"></p>
+            </div>
+          </div>
+
+          <div>
             <div class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8a8f98] px-1 mb-2" data-i18n="dataGroup">АРХИВ</div>
             <div class="rounded-2xl bg-[#0c0c0d] border border-white/[0.09] divide-y divide-white/[0.06] overflow-hidden">
               <button id="btn-export-json" type="button" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.03]">
@@ -607,6 +627,8 @@
               </button>
             </div>
           </div>
+
+          <p class="font-editorial italic text-[13.5px] text-[#8a8f98]/60 text-center pt-6 pb-2 tracking-wide" data-i18n="sloganFooter">VOID — это не плеер, VOID — это стиль жизни.</p>
         </div>
       </section>
     </main>
@@ -733,6 +755,25 @@
             burnBtn: 'Сжечь',
             settingsTitle: 'Настройки',
             langGroup: 'ЯЗЫК / LANGUAGE',
+            driveGroup: 'GOOGLE ДИСК',
+            driveApiKeyLabel: 'API-ключ',
+            driveSaveKeyBtn: 'Сохранить ключ',
+            driveKeySaved: 'API-ключ сохранён.',
+            driveKeyMissingInSheet: 'Сначала укажите API-ключ в Настройках.',
+            driveGoToSettings: 'Открыть Настройки',
+            driveFolderLabel: 'Ссылка на папку или ID',
+            driveSyncBtn: 'Синхронизировать',
+            driveSyncing: 'Синхронизация...',
+            driveSyncProgress: (n) => `Сканирование... найдено: ${n}`,
+            driveUnlinkBtn: 'Отвязать',
+            driveErrMissing: 'Укажите API-ключ и ссылку (или ID) папки.',
+            driveErrFolderMissing: 'Укажите ссылку на папку или её ID.',
+            driveErrBadKey: 'Неверный API-ключ или не включён Google Drive API.',
+            driveErrNoAccess: 'Нет доступа к папке. Включите «Все, у кого есть ссылка».',
+            driveErrEmpty: 'В папке не найдено аудиофайлов.',
+            driveStatusDone: (total, added) => `Найдено: ${total}. Добавлено новых: ${added}.`,
+            driveUnlinked: 'Google Диск отвязан. Локальные треки сохранены.',
+            sloganFooter: 'VOID — это не плеер, VOID — это стиль жизни.',
             dataGroup: 'АРХИВ',
             exportJson: 'Экспорт резервной копии',
             importJson: 'Импорт резервной копии',
@@ -743,6 +784,7 @@
             editTrackTitle: 'Редактировать трек',
             tabUploadDevice: 'Файлы',
             tabSoundCloud: 'SoundCloud',
+            tabCloud: 'Облако',
             pickAudioBtn: 'Выбрать аудиофайлы',
             filesSelected: (n) => `Выбрано файлов: ${n}`,
             titleLabel: 'Название',
@@ -767,7 +809,7 @@
             slowedLabel: 'СКОРОСТЬ И ЭХО',
             speedLabel: 'Скорость',
             reverbToggle: 'Эхо',
-            scFxNotice: 'Эффекты и пространства применяются к трекам, загруженным с устройства.',
+            scFxNotice: 'Эффекты и пространства применяются к трекам, загруженным с устройства и Google Диска.',
             abLoopLabel: 'ПЕТЛЯ A–B',
             setA: 'Точка A',
             setB: 'Точка B',
@@ -837,6 +879,25 @@
             burnBtn: 'Burn',
             settingsTitle: 'Settings',
             langGroup: 'LANGUAGE / ЯЗЫК',
+            driveGroup: 'GOOGLE DRIVE',
+            driveApiKeyLabel: 'API Key',
+            driveSaveKeyBtn: 'Save Key',
+            driveKeySaved: 'API key saved.',
+            driveKeyMissingInSheet: 'First enter your API key in Settings.',
+            driveGoToSettings: 'Open Settings',
+            driveFolderLabel: 'Folder URL or ID',
+            driveSyncBtn: 'Sync',
+            driveSyncing: 'Syncing...',
+            driveSyncProgress: (n) => `Scanning... found: ${n}`,
+            driveUnlinkBtn: 'Unlink',
+            driveErrMissing: 'Enter both API key and folder URL (or ID).',
+            driveErrFolderMissing: 'Enter a folder URL or ID.',
+            driveErrBadKey: 'Invalid API key or Google Drive API is not enabled.',
+            driveErrNoAccess: 'Cannot access folder. Enable "Anyone with the link".',
+            driveErrEmpty: 'No audio files found in this folder.',
+            driveStatusDone: (total, added) => `Found: ${total}. Added new: ${added}.`,
+            driveUnlinked: 'Google Drive unlinked. Local tracks preserved.',
+            sloganFooter: 'VOID is not a player, VOID is a lifestyle.',
             dataGroup: 'ARCHIVE',
             exportJson: 'Export Backup',
             importJson: 'Import Backup',
@@ -847,6 +908,7 @@
             editTrackTitle: 'Edit Track',
             tabUploadDevice: 'Files',
             tabSoundCloud: 'SoundCloud',
+            tabCloud: 'Cloud',
             pickAudioBtn: 'Choose Audio Files',
             filesSelected: (n) => `Files selected: ${n}`,
             titleLabel: 'Title',
@@ -871,7 +933,7 @@
             slowedLabel: 'SPEED & ECHO',
             speedLabel: 'Speed',
             reverbToggle: 'Echo',
-            scFxNotice: 'Effects and spaces apply to tracks uploaded from your device.',
+            scFxNotice: 'Effects and spaces apply to tracks uploaded from your device and Google Drive.',
             abLoopLabel: 'A–B LOOP',
             setA: 'Set A',
             setB: 'Set B',
@@ -1188,6 +1250,12 @@
         let freqData = null;
         let orbitPhase = 0;
 
+        // Smooth fade-in / fade-out state
+        let pauseFadeTimer = null;
+        let isFadingOut = false;
+        const FADE_IN_SEC = 0.45;
+        const FADE_OUT_SEC = 0.70;
+
         function createStereoImpulse(ctx, duration = 3.0, decay = 2.6) {
           const rate = ctx.sampleRate;
           const length = Math.floor(rate * duration);
@@ -1291,6 +1359,56 @@
             applyAudioEffects();
           } catch (e) {
             console.error(e);
+          }
+        }
+
+        function cancelFadeTimer() {
+          if (pauseFadeTimer !== null) {
+            clearTimeout(pauseFadeTimer);
+            pauseFadeTimer = null;
+          }
+          isFadingOut = false;
+        }
+
+        function smoothPlayHtml5() {
+          initAudioGraph();
+          cancelFadeTimer();
+          if (audioCtx && preGain) {
+            const now = audioCtx.currentTime;
+            preGain.gain.cancelScheduledValues(now);
+            const startVal = audio.paused ? 0.001 : Math.max(0.001, preGain.gain.value);
+            preGain.gain.setValueAtTime(startVal, now);
+            const p = audio.play();
+            preGain.gain.exponentialRampToValueAtTime(1.0, now + FADE_IN_SEC);
+            return p;
+          }
+          return audio.play();
+        }
+
+        function smoothPauseHtml5() {
+          cancelFadeTimer();
+          if (audioCtx && preGain && !audio.paused) {
+            isFadingOut = true;
+            state.isPlaying = false;
+            updatePlayerUI();
+            updateMediaSessionPlaybackState();
+
+            const now = audioCtx.currentTime;
+            preGain.gain.cancelScheduledValues(now);
+            preGain.gain.setValueAtTime(Math.max(0.001, preGain.gain.value), now);
+            preGain.gain.exponentialRampToValueAtTime(0.001, now + FADE_OUT_SEC);
+
+            pauseFadeTimer = setTimeout(() => {
+              pauseFadeTimer = null;
+              isFadingOut = false;
+              audio.pause();
+              if (audioCtx && preGain) {
+                preGain.gain.cancelScheduledValues(audioCtx.currentTime);
+                preGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+              }
+            }, Math.round(FADE_OUT_SEC * 1000) + 30);
+          } else {
+            audio.pause();
           }
         }
 
@@ -1667,6 +1785,10 @@
         }
 
         async function resolveTrackSrc(track) {
+          if (track.type === 'drive') {
+            const apiKey = (localStorage.getItem('void_drive_api_key') || '').trim();
+            return `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(track.driveFileId)}?alt=media&key=${encodeURIComponent(apiKey)}`;
+          }
           if (track.type === 'local') {
             if (localBlobUrlCache[track.id]) return localBlobUrlCache[track.id];
             const blob = await getBlob(track.id);
@@ -1681,6 +1803,12 @@
         async function playTrackById(id, autoPlay = true) {
           const track = state.tracks.find(tr => tr.id === id);
           if (!track) return;
+
+          cancelFadeTimer();
+          if (audioCtx && preGain) {
+            preGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            preGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+          }
 
           const isDifferent = lastLoadedTrackId !== id;
           if (isDifferent) {
@@ -1750,7 +1878,7 @@
           applyAudioEffects();
 
           if (autoPlay) {
-            audio.play().then(() => {
+            smoothPlayHtml5().then(() => {
               state.isPlaying = true;
               updatePlayerUI();
               updateMediaSessionMetadata();
@@ -1781,8 +1909,16 @@
 
           initAudioGraph();
           if (!audio.src) { playTrackById(track.id, true); return; }
-          if (audio.paused) audio.play().catch(() => {});
-          else audio.pause();
+          if (audio.paused || isFadingOut) {
+            smoothPlayHtml5().then(() => {
+              state.isPlaying = true;
+              updatePlayerUI();
+              updateMediaSessionMetadata();
+              updateMediaSessionPlaybackState();
+            }).catch(() => {});
+          } else {
+            smoothPauseHtml5();
+          }
         }
 
         function handleTrackEnded() {
@@ -1791,7 +1927,7 @@
               try { scWidget.seekTo(0); scWidget.play(); } catch (e) {}
             } else {
               audio.currentTime = 0;
-              audio.play().catch(() => {});
+              smoothPlayHtml5().catch(() => {});
             }
             return;
           }
@@ -1854,7 +1990,7 @@
         }
 
         audio.addEventListener('play', () => {
-          if (activeEngine === 'html5') {
+          if (activeEngine === 'html5' && !isFadingOut) {
             state.isPlaying = true;
             updatePlayerUI();
             updateMediaSessionMetadata();
@@ -1917,7 +2053,7 @@
         function animationLoop() {
           requestAnimationFrame(animationLoop);
 
-          if (state.isPlaying && state.space === '8d' && pannerNode && audioCtx) {
+          if ((state.isPlaying || isFadingOut) && state.space === '8d' && pannerNode && audioCtx) {
             orbitPhase += 0.014;
             pannerNode.pan.setValueAtTime(Math.sin(orbitPhase) * 0.9, audioCtx.currentTime);
           }
@@ -1935,7 +2071,7 @@
 
           let bass = 0;
           let mid = 0;
-          if (state.isPlaying) {
+          if (state.isPlaying || isFadingOut) {
             if (activeEngine === 'html5' && analyserNode && freqData) {
               analyserNode.getByteFrequencyData(freqData);
               let bSum = 0, mSum = 0;
@@ -1965,7 +2101,7 @@
             const angle = (i / points) * Math.PI * 2;
             const wave1 = Math.sin(angle * 3 + auraPhase) * (3 + bass * 13);
             const wave2 = Math.cos(angle * 5 - auraPhase * 1.3) * (2 + mid * 8);
-            const r = baseR + (state.isPlaying ? wave1 + wave2 : 0);
+            const r = baseR + ((state.isPlaying || isFadingOut) ? wave1 + wave2 : 0);
             const x = cx + Math.cos(angle) * r;
             const y = cy + Math.sin(angle) * r;
             if (i === 0) auraCtx.moveTo(x, y);
@@ -2120,7 +2256,10 @@
                 <div class="min-w-0 flex-1">
                   <div class="font-editorial text-[18px] font-medium truncate leading-tight ${titleColor}">${escapeHtml(tr.title)}</div>
                   <div class="flex items-center justify-between gap-2 mt-0.5">
-                    <span class="text-[11.5px] ${artistColor} truncate">${escapeHtml(tr.artist || t('unknownArtist'))}</span>
+                    <span class="flex items-center gap-1 min-w-0 text-[11.5px] ${artistColor} truncate">
+                      <span class="truncate">${escapeHtml(tr.artist || t('unknownArtist'))}</span>
+                      ${tr.type === 'drive' ? `<svg class="w-3 h-3 shrink-0 opacity-65" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Google Drive"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>` : ''}
+                    </span>
                     ${(tr.playCount || 0) > 0 ? `<span class="font-mono-tech text-[9.5px] ${isHeated ? 'text-white/90' : 'text-[#8a8f98]'} shrink-0">${tr.playCount}</span>` : ''}
                   </div>
                 </div>
@@ -2178,6 +2317,7 @@
                 state.tracks = state.tracks.filter(x => x.id !== id);
                 state.playlists.forEach(pl => { pl.trackIds = pl.trackIds.filter(tid => tid !== id); });
                 if (state.currentTrackId === id) {
+                  cancelFadeTimer();
                   audio.pause();
                   state.currentTrackId = null;
                   state.isPlaying = false;
@@ -2327,7 +2467,123 @@
         });
 
         /* ============================================================
-           13. SHEETS: ADD, EDIT (WITH CUSTOM COVER), FX, MANIFEST
+           13. GOOGLE DRIVE HELPERS (WITH PAGINATION FOR 1000+ TRACKS)
+        ============================================================ */
+        function extractDriveFolderId(input) {
+          const raw = (input || '').trim();
+          if (!raw) return '';
+          const match = raw.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+          return match ? match[1] : raw;
+        }
+
+        async function runDriveFolderSync(folderRaw, statusEl, btnEl, spinnerEl, labelEl) {
+          const apiKey = (localStorage.getItem('void_drive_api_key') || '').trim();
+          const folderId = extractDriveFolderId(folderRaw);
+
+          if (!apiKey) {
+            statusEl.textContent = t('driveKeyMissingInSheet');
+            statusEl.className = 'text-[11px] text-[#e5e7ec] leading-snug min-h-[14px]';
+            return;
+          }
+          if (!folderId) {
+            statusEl.textContent = t('driveErrFolderMissing');
+            statusEl.className = 'text-[11px] text-[#e5e7ec] leading-snug min-h-[14px]';
+            return;
+          }
+
+          try {
+            localStorage.setItem('void_drive_folder_id', folderId);
+          } catch (e) {}
+
+          btnEl.disabled = true;
+          spinnerEl.classList.remove('hidden');
+          labelEl.textContent = t('driveSyncing');
+          statusEl.textContent = '';
+
+          try {
+            const q = `'${folderId}' in parents and trashed = false`;
+            let pageToken = '';
+            const allFiles = [];
+
+            do {
+              const tokenParam = pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '';
+              const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=nextPageToken,files(id,name,mimeType,size)&key=${encodeURIComponent(apiKey)}&pageSize=1000${tokenParam}`;
+              const res = await fetch(url);
+
+              if (!res.ok) {
+                if (res.status === 400 || res.status === 403) {
+                  throw new Error(res.status === 403 ? t('driveErrNoAccess') : t('driveErrBadKey'));
+                }
+                throw new Error(`HTTP ${res.status}`);
+              }
+
+              const data = await res.json();
+              if (Array.isArray(data.files)) {
+                allFiles.push(...data.files);
+              }
+              pageToken = data.nextPageToken || '';
+              if (pageToken) {
+                statusEl.textContent = t('driveSyncProgress', allFiles.length);
+                statusEl.className = 'text-[11px] text-[#c8ccd4] leading-snug min-h-[14px]';
+              }
+            } while (pageToken);
+
+            const audioFiles = allFiles.filter(f =>
+              (f.mimeType && f.mimeType.startsWith('audio/')) ||
+              /\.(mp3|wav|m4a|flac|ogg|aac)$/i.test(f.name || '')
+            );
+
+            if (audioFiles.length === 0) {
+              statusEl.textContent = t('driveErrEmpty');
+              statusEl.className = 'text-[11px] text-[#c8ccd4] leading-snug min-h-[14px]';
+              return;
+            }
+
+            const existingIds = new Set(
+              state.tracks.filter(tr => tr.driveFileId).map(tr => tr.driveFileId)
+            );
+            let added = 0;
+
+            audioFiles.forEach((file, idx) => {
+              if (existingIds.has(file.id)) return;
+              const parsed = parseFilename(file.name || 'Track');
+              state.tracks.unshift({
+                id: 'drv-' + file.id,
+                driveFileId: file.id,
+                type: 'drive',
+                title: parsed.title || file.name,
+                artist: parsed.artist || t('unknownArtist'),
+                cover: '',
+                hasCustomCover: false,
+                url: '',
+                duration: 0,
+                playCount: 0,
+                consecutiveSkips: 0,
+                inAbyss: false,
+                addedAt: Date.now() + idx
+              });
+              existingIds.add(file.id);
+              added++;
+            });
+
+            saveState();
+            renderAllViews();
+            const msg = t('driveStatusDone', audioFiles.length, added);
+            statusEl.textContent = msg;
+            statusEl.className = 'text-[11px] text-white/90 leading-snug min-h-[14px]';
+            showToast(t('importedCount', added));
+          } catch (err) {
+            statusEl.textContent = err && err.message ? err.message : t('driveErrBadKey');
+            statusEl.className = 'text-[11px] text-[#e5e7ec] leading-snug min-h-[14px]';
+          } finally {
+            btnEl.disabled = false;
+            spinnerEl.classList.add('hidden');
+            labelEl.textContent = t('driveSyncBtn');
+          }
+        }
+
+        /* ============================================================
+           13B. SHEETS: ADD (FILES | SOUNDCLOUD | CLOUD), EDIT, FX, MANIFEST
         ============================================================ */
         function parseFilename(name) {
           const base = name.replace(/\.[^.]+$/, '');
@@ -2339,11 +2595,15 @@
         }
 
         function openAddTrackSheet() {
+          const savedApiKey = (localStorage.getItem('void_drive_api_key') || '').trim();
+          const savedFolderId = (localStorage.getItem('void_drive_folder_id') || '').trim();
+
           openSheet(`
             <h3 class="font-editorial text-[23px] text-white mb-4">${t('addTrackTitle')}</h3>
-            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#050505] border border-white/[0.09] mb-4">
-              <button type="button" id="add-tab-device" class="py-2 rounded-lg text-[12.5px] font-medium bg-white text-[#050505]">${t('tabUploadDevice')}</button>
-              <button type="button" id="add-tab-sc" class="py-2 rounded-lg text-[12.5px] font-medium text-[#c8ccd4]">${t('tabSoundCloud')}</button>
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#050505] border border-white/[0.09] mb-4">
+              <button type="button" id="add-tab-device" class="py-2 rounded-lg text-[12px] font-medium bg-white text-[#050505]">${t('tabUploadDevice')}</button>
+              <button type="button" id="add-tab-sc" class="py-2 rounded-lg text-[12px] font-medium text-[#c8ccd4]">${t('tabSoundCloud')}</button>
+              <button type="button" id="add-tab-cloud" class="py-2 rounded-lg text-[12px] font-medium text-[#c8ccd4]">${t('tabCloud')}</button>
             </div>
 
             <form id="panel-device" class="space-y-3">
@@ -2386,24 +2646,69 @@
               </div>
               <button id="sc-submit-btn" type="submit" class="pressable w-full py-3 rounded-xl bg-white text-[#050505] text-[13.5px] font-medium mt-1">${t('addBtn')}</button>
             </form>
+
+            <form id="panel-cloud" class="hidden space-y-3">
+              ${!savedApiKey ? `
+                <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.12] text-center space-y-2.5">
+                  <p class="text-[12.5px] text-[#c8ccd4]">${t('driveKeyMissingInSheet')}</p>
+                  <button type="button" id="btn-cloud-goto-settings" class="pressable px-4 py-2 rounded-xl bg-white text-[#050505] text-[12px] font-medium">${t('driveGoToSettings')}</button>
+                </div>
+              ` : `
+                <div>
+                  <label class="block text-[11px] text-[#c8ccd4] mb-1">${t('driveFolderLabel')}</label>
+                  <input id="cloud-folder-input" type="text" autocomplete="off" value="${escapeHtml(savedFolderId)}" placeholder="https://drive.google.com/drive/folders/..." class="w-full bg-[#050505] border border-white/[0.12] rounded-xl px-3 py-2.5 text-[13px] text-white placeholder-[#8a8f98]/60 focus:outline-none focus:border-white/35" />
+                </div>
+                <button id="cloud-sync-btn" type="submit" class="pressable w-full py-3 rounded-xl bg-white text-[#050505] text-[13.5px] font-medium flex items-center justify-center gap-2">
+                  <svg id="cloud-sync-spinner" class="hidden animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>
+                  <span id="cloud-sync-label">${t('driveSyncBtn')}</span>
+                </button>
+                <p id="cloud-sync-status" class="text-[11px] text-[#8a8f98] leading-snug min-h-[14px]"></p>
+              `}
+            </form>
           `);
 
           const tabDev = $('add-tab-device');
           const tabSc = $('add-tab-sc');
+          const tabCloud = $('add-tab-cloud');
           const panDev = $('panel-device');
           const panSc = $('panel-sc');
+          const panCloud = $('panel-cloud');
 
-          tabDev.addEventListener('click', () => {
-            tabDev.className = 'py-2 rounded-lg text-[12.5px] font-medium bg-white text-[#050505]';
-            tabSc.className = 'py-2 rounded-lg text-[12.5px] font-medium text-[#c8ccd4]';
-            panDev.classList.remove('hidden');
-            panSc.classList.add('hidden');
-          });
-          tabSc.addEventListener('click', () => {
-            tabSc.className = 'py-2 rounded-lg text-[12.5px] font-medium bg-white text-[#050505]';
-            tabDev.className = 'py-2 rounded-lg text-[12.5px] font-medium text-[#c8ccd4]';
-            panSc.classList.remove('hidden');
-            panDev.classList.add('hidden');
+          const activeTabCls = 'py-2 rounded-lg text-[12px] font-medium bg-white text-[#050505]';
+          const idleTabCls = 'py-2 rounded-lg text-[12px] font-medium text-[#c8ccd4]';
+
+          function activateAddTab(which) {
+            tabDev.className = which === 'dev' ? activeTabCls : idleTabCls;
+            tabSc.className = which === 'sc' ? activeTabCls : idleTabCls;
+            tabCloud.className = which === 'cloud' ? activeTabCls : idleTabCls;
+            panDev.classList.toggle('hidden', which !== 'dev');
+            panSc.classList.toggle('hidden', which !== 'sc');
+            panCloud.classList.toggle('hidden', which !== 'cloud');
+          }
+
+          tabDev.addEventListener('click', () => activateAddTab('dev'));
+          tabSc.addEventListener('click', () => activateAddTab('sc'));
+          tabCloud.addEventListener('click', () => activateAddTab('cloud'));
+
+          if ($('btn-cloud-goto-settings')) {
+            $('btn-cloud-goto-settings').addEventListener('click', () => {
+              closeSheet();
+              switchTab('settings');
+            });
+          }
+
+          panCloud.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!$('cloud-folder-input')) return;
+            await runDriveFolderSync(
+              $('cloud-folder-input').value,
+              $('cloud-sync-status'),
+              $('cloud-sync-btn'),
+              $('cloud-sync-spinner'),
+              $('cloud-sync-label')
+            );
+            const cleaned = extractDriveFolderId($('cloud-folder-input').value);
+            if (cleaned) $('cloud-folder-input').value = cleaned;
           });
 
           let selectedFiles = [];
@@ -3203,26 +3508,43 @@
           showToast(t('toastExported'));
         });
 
-        $('btn-import-json').addEventListener('click', () => $('backup-import-input').click());
-        $('backup-import-input').addEventListener('change', (e) => {
-          const f = e.target.files[0];
-          if (!f) return;
-          const r = new FileReader();
-          r.onload = () => {
-            try {
-              const data = JSON.parse(String(r.result || '{}'));
-              if (Array.isArray(data.tracks)) state.tracks = data.tracks;
-              if (Array.isArray(data.playlists)) state.playlists = data.playlists;
-              if (data.obsessionId) state.obsessionId = data.obsessionId;
-              saveState();
-              hydrateCustomCovers();
-              renderAllViews();
-              updatePlayerUI();
-              showToast(t('toastImported'));
-            } catch (err) {}
-          };
-          r.readAsText(f);
-          e.target.value = '';
+        /* ============================================================
+           14B. GOOGLE DRIVE API KEY SETTINGS
+        ============================================================ */
+        const driveKeyInput = $('drive-api-key');
+        const driveKeyStatusEl = $('drive-key-status');
+
+        try {
+          driveKeyInput.value = localStorage.getItem('void_drive_api_key') || '';
+        } catch (e) {}
+
+        $('btn-toggle-drive-key').addEventListener('click', () => {
+          driveKeyInput.type = driveKeyInput.type === 'password' ? 'text' : 'password';
+        });
+
+        $('btn-drive-save-key').addEventListener('click', () => {
+          const apiKey = driveKeyInput.value.trim();
+          if (!apiKey) {
+            driveKeyStatusEl.textContent = t('driveErrMissing');
+            driveKeyStatusEl.className = 'text-[11px] text-[#e5e7ec] leading-snug min-h-[14px]';
+            return;
+          }
+          try {
+            localStorage.setItem('void_drive_api_key', apiKey);
+          } catch (e) {}
+          driveKeyStatusEl.textContent = t('driveKeySaved');
+          driveKeyStatusEl.className = 'text-[11px] text-white/90 leading-snug min-h-[14px]';
+          showToast(t('driveKeySaved'));
+        });
+
+        $('btn-drive-unlink').addEventListener('click', () => {
+          try {
+            localStorage.removeItem('void_drive_api_key');
+            localStorage.removeItem('void_drive_folder_id');
+          } catch (e) {}
+          driveKeyInput.value = '';
+          driveKeyStatusEl.textContent = t('driveUnlinked');
+          driveKeyStatusEl.className = 'text-[11px] text-[#8a8f98] leading-snug min-h-[14px]';
         });
 
         window.addEventListener('resize', resizeAuraCanvas);
