@@ -1224,6 +1224,8 @@
         let lowpassFilter = null;
         let bassEQ = null;
         let pannerNode = null;
+        let orbitOsc = null;
+        let orbitGain = null;
         let fxSplitPoint = null;
         let fxConnected = false;
         let fxDisconnectTimer = null;
@@ -1313,6 +1315,16 @@
             bassEQ.gain.value = 0;
 
             pannerNode = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+            if (pannerNode) {
+              orbitOsc = audioCtx.createOscillator();
+              orbitOsc.type = 'sine';
+              orbitOsc.frequency.value = 0.13;
+              orbitGain = audioCtx.createGain();
+              orbitGain.gain.value = 0;
+              orbitOsc.connect(orbitGain);
+              orbitGain.connect(pannerNode.pan);
+              orbitOsc.start();
+            }
 
             dryGain = audioCtx.createGain();
             dryGain.gain.value = 1.0;
@@ -1491,10 +1503,16 @@
           delaySend.gain.setValueAtTime(delaySend.gain.value, now);
           delaySend.gain.linearRampToValueAtTime(targetDelay, now + 0.15);
 
-          if (pannerNode && state.space !== '8d') {
-            pannerNode.pan.cancelScheduledValues(now);
-            pannerNode.pan.setValueAtTime(pannerNode.pan.value, now);
-            pannerNode.pan.linearRampToValueAtTime(0, now + 0.15);
+          if (orbitGain && pannerNode) {
+            orbitGain.gain.cancelScheduledValues(now);
+            orbitGain.gain.setValueAtTime(orbitGain.gain.value, now);
+            orbitGain.gain.linearRampToValueAtTime(state.space === '8d' ? 0.9 : 0, now + 0.25);
+
+            if (state.space !== '8d') {
+              pannerNode.pan.cancelScheduledValues(now);
+              pannerNode.pan.setValueAtTime(pannerNode.pan.value, now);
+              pannerNode.pan.linearRampToValueAtTime(0, now + 0.15);
+            }
           }
 
           if (!needsFx) {
@@ -1813,6 +1831,14 @@
         async function resolveTrackSrc(track) {
           if (track.type === 'drive') {
             if (localBlobUrlCache[track.id]) return localBlobUrlCache[track.id];
+
+            const cachedBlob = await getBlob(track.id);
+            if (cachedBlob) {
+              const cachedUrl = URL.createObjectURL(cachedBlob);
+              localBlobUrlCache[track.id] = cachedUrl;
+              return cachedUrl;
+            }
+
             const apiKey = (localStorage.getItem('void_drive_api_key') || '').trim();
             if (!apiKey) {
               showToast(state.lang === 'ru' ? 'Не указан API-ключ в Настройках' : 'API key missing in Settings');
@@ -1826,6 +1852,7 @@
                 throw new Error(`HTTP ${res.status}`);
               }
               const blob = await res.blob();
+              await saveBlob(track.id, blob).catch(() => {});
               const objUrl = URL.createObjectURL(blob);
               localBlobUrlCache[track.id] = objUrl;
               return objUrl;
@@ -2109,11 +2136,6 @@
 
         function animationLoop() {
           requestAnimationFrame(animationLoop);
-
-          if ((state.isPlaying || isFadingOut) && state.space === '8d' && pannerNode && audioCtx) {
-            orbitPhase += 0.014;
-            pannerNode.pan.setValueAtTime(Math.sin(orbitPhase) * 0.9, audioCtx.currentTime);
-          }
 
           if (state.activeTab !== 'player' || state.visualMode !== 'aura') return;
 
@@ -3344,6 +3366,12 @@
                 showToast(t('toastToAbyss'));
               } else if (act === 'delete') {
                 state.tracks = state.tracks.filter(x => x.id !== track.id);
+                state.playlists.forEach(pl => {
+                  pl.trackIds = pl.trackIds.filter(tid => tid !== track.id);
+                });
+                if (state.obsessionId === track.id) {
+                  state.obsessionId = null;
+                }
                 deleteBlob(track.id);
                 deleteBlob('cover-' + track.id);
                 if (localBlobUrlCache[track.id]) {
@@ -3574,6 +3602,46 @@
           a.download = 'VOID-backup.json';
           a.click();
           showToast(t('toastExported'));
+        });
+
+        $('btn-import-json').addEventListener('click', () => {
+          $('backup-import-input').click();
+        });
+
+        $('backup-import-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result || '{}'));
+              if (!Array.isArray(data.tracks)) {
+                throw new Error('INVALID_FORMAT');
+              }
+
+              state.tracks = data.tracks;
+              state.playlists = Array.isArray(data.playlists) ? data.playlists : [];
+              state.obsessionId = data.obsessionId || null;
+              state.activePlaylistId = null;
+
+              if (state.currentTrackId && !state.tracks.some(tr => tr.id === state.currentTrackId)) {
+                state.currentTrackId = null;
+                state.isPlaying = false;
+              }
+
+              saveState();
+              renderAllViews();
+              updatePlayerUI();
+              hydrateCustomCovers();
+              showToast(t('toastImported'));
+            } catch (err) {
+              showToast(state.lang === 'ru' ? 'Неверный файл резервной копии' : 'Invalid backup file');
+            } finally {
+              e.target.value = '';
+            }
+          };
+          reader.readAsText(file);
         });
 
         // Minimalist Google Drive API Key controls in Settings
