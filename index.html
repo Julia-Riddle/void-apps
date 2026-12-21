@@ -275,9 +275,114 @@
       visibility: visible;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s;
     }
+
+    /* ==================== ONCE-A-DAY LUXURY SPLASH SCREEN ==================== */
+    #void-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: opacity, transform;
+    }
+    #void-splash.splash-hidden {
+      display: none !important;
+    }
+    #splash-ring-halo {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(232, 234, 237, 0.16) 0%, rgba(136, 138, 144, 0.05) 45%, rgba(0, 0, 0, 0) 72%);
+      opacity: 0;
+      transform: scale(0.72);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    #splash-ring-group {
+      transform-origin: 80px 80px;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #splash-glint-group {
+      transform-origin: 122px 34px;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #splash-wordmark {
+      opacity: 0;
+      transform: translateY(8px);
+      letter-spacing: 0.48em;
+      padding-left: 0.48em;
+      color: #e8eaed;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
+  <!-- ==================== ONCE-A-DAY SPLASH OVERLAY ==================== -->
+  <div id="void-splash" aria-hidden="true">
+    <div class="flex flex-col items-center justify-center -mt-4">
+      <div class="relative w-[192px] h-[192px] flex items-center justify-center">
+        <div id="splash-ring-halo"></div>
+        <svg id="splash-emblem-svg" width="192" height="192" viewBox="0 0 160 160" fill="none" style="overflow: visible;">
+          <defs>
+            <linearGradient id="splashPlatinumRing" x1="15%" y1="85%" x2="85%" y2="15%">
+              <stop offset="0%" stop-color="#60636b" stop-opacity="0.72" />
+              <stop offset="48%" stop-color="#d8dbe0" stop-opacity="0.96" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+            </linearGradient>
+            <linearGradient id="splashBladeMetal" x1="122" y1="34" x2="38" y2="126" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="35%" stop-color="#eef0f3" />
+              <stop offset="70%" stop-color="#c9ccd3" />
+              <stop offset="100%" stop-color="#888a90" />
+            </linearGradient>
+            <radialGradient id="splashGlintGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="35%" stop-color="#e8eaed" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+            <clipPath id="splashBladeClip">
+              <rect id="splash-blade-clip-rect" x="0" y="0" width="160" height="0" />
+            </clipPath>
+          </defs>
+          <g id="splash-ring-group">
+            <circle cx="80" cy="80" r="46" stroke="url(#splashPlatinumRing)" stroke-width="6.8" />
+          </g>
+          <g clip-path="url(#splashBladeClip)">
+            <path d="M122 34 L82.6 82.4 L38 126 L77.4 77.6 Z" fill="url(#splashBladeMetal)" />
+          </g>
+          <g id="splash-glint-group">
+            <circle cx="122" cy="34" r="17" fill="url(#splashGlintGlow)" />
+            <path d="M122 17 L124.2 31.8 L139 34 L124.2 36.2 L122 51 L119.8 36.2 L105 34 L119.8 31.8 Z" fill="#FFFFFF" />
+          </g>
+        </svg>
+      </div>
+      <span id="splash-wordmark" class="font-editorial text-[21px] font-normal uppercase leading-none mt-2">VØID</span>
+    </div>
+  </div>
+  <script>
+    // Synchronous check prevents any splash flash if already shown today
+    (function () {
+      try {
+        var now = new Date();
+        var today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        if (localStorage.getItem('void_splash_date') === today) {
+          var el = document.getElementById('void-splash');
+          if (el) el.classList.add('splash-hidden');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <div id="app" class="app-shell">
     <!-- Native Audio Engine -->
     <audio id="audio-engine" preload="metadata" crossorigin="anonymous"></audio>
@@ -3125,6 +3230,121 @@
         /* ============================================================
            15. INIT
         ============================================================ */
+        function runOnceADaySplash() {
+          const splash = $('void-splash');
+          if (!splash || splash.classList.contains('splash-hidden')) {
+            if (splash) splash.remove();
+            return;
+          }
+
+          const now = new Date();
+          const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+          try {
+            if (localStorage.getItem('void_splash_date') === todayKey) {
+              splash.remove();
+              return;
+            }
+            localStorage.setItem('void_splash_date', todayKey);
+          } catch (e) {}
+
+          const ringHalo = $('splash-ring-halo');
+          const ringGroup = $('splash-ring-group');
+          const bladeClipRect = $('splash-blade-clip-rect');
+          const glintGroup = $('splash-glint-group');
+          const wordmark = $('splash-wordmark');
+
+          const DURATION = 5.0;
+          let elapsed = 0;
+          let lastTs = null;
+          let rafId = null;
+          let skipping = false;
+          let finished = false;
+
+          const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+          const rangeProgress = (t, start, end) => clamp01((t - start) / (end - start));
+          const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+          const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+          function finishSplash() {
+            if (finished) return;
+            finished = true;
+            if (rafId !== null) cancelAnimationFrame(rafId);
+            splash.remove();
+          }
+
+          function renderSplashFrame(t) {
+            // 0.40s – 1.80s: Thick platinum ring emerges from depth
+            const rEased = easeOutCubic(rangeProgress(t, 0.4, 1.8));
+            const ringScale = 0.72 + 0.28 * rEased;
+            ringGroup.style.opacity = rEased.toFixed(3);
+            ringGroup.setAttribute('transform', `scale(${ringScale.toFixed(4)})`);
+            ringHalo.style.opacity = (rEased * 0.92).toFixed(3);
+            ringHalo.style.transform = `scale(${ringScale.toFixed(4)})`;
+
+            // 1.50s – 2.70s: Tapered lancet blade slices top-right -> bottom-left
+            const bEased = easeInOutCubic(rangeProgress(t, 1.5, 2.7));
+            bladeClipRect.setAttribute('height', (bEased * 160).toFixed(2));
+
+            // 2.70s – 3.65s: Crisp 4-point star glint STRICTLY after slice finishes
+            const gRaw = rangeProgress(t, 2.7, 3.65);
+            let gOpacity = 0, gScale = 0, gRot = -18;
+            if (gRaw > 0 && gRaw < 1) {
+              if (gRaw < 0.34) {
+                const p = easeOutCubic(gRaw / 0.34);
+                gOpacity = p;
+                gScale = 1.15 * p;
+                gRot = -18 + 18 * p;
+              } else {
+                const p = easeInOutCubic((gRaw - 0.34) / 0.66);
+                gOpacity = 1 - p;
+                gScale = 1.15 * (1 - p);
+                gRot = 14 * p;
+              }
+            }
+            glintGroup.style.opacity = gOpacity.toFixed(3);
+            glintGroup.setAttribute('transform', `scale(${gScale.toFixed(4)}) rotate(${gRot.toFixed(1)})`);
+
+            // 2.80s – 3.80s: Refined VØID wordmark softly fades in beneath symbol
+            const wEased = easeOutCubic(rangeProgress(t, 2.8, 3.8));
+            wordmark.style.opacity = (0.9 * wEased).toFixed(3);
+            wordmark.style.transform = `translateY(${(8 * (1 - wEased)).toFixed(2)}px)`;
+
+            // 4.30s – 5.00s: Dissolve cleanly into the already-loaded Library
+            const oRaw = rangeProgress(t, 4.3, DURATION);
+            const oEased = easeInOutCubic(oRaw);
+            splash.style.opacity = (1 - oEased).toFixed(3);
+            splash.style.transform = `scale(${(1 + 0.03 * oEased).toFixed(4)})`;
+          }
+
+          function tick(ts) {
+            if (finished || skipping) return;
+            if (lastTs === null) lastTs = ts;
+            elapsed += Math.min(0.1, (ts - lastTs) / 1000);
+            lastTs = ts;
+
+            if (elapsed >= DURATION) {
+              renderSplashFrame(DURATION);
+              finishSplash();
+              return;
+            }
+            renderSplashFrame(elapsed);
+            rafId = requestAnimationFrame(tick);
+          }
+
+          splash.addEventListener('click', () => {
+            if (finished || skipping) return;
+            skipping = true;
+            if (rafId !== null) cancelAnimationFrame(rafId);
+            splash.style.transition = 'opacity 0.32s ease, transform 0.32s ease';
+            splash.style.opacity = '0';
+            splash.style.transform = 'scale(1.02)';
+            setTimeout(finishSplash, 340);
+          });
+
+          renderSplashFrame(0);
+          rafId = requestAnimationFrame(tick);
+        }
+
         loadState();
         setupMediaSessionHandlers();
         $('library-sort').value = state.sortBy;
@@ -3134,6 +3354,7 @@
         switchTab('library');
         resizeAuraCanvas();
         animationLoop();
+        runOnceADaySplash();
       } catch (err) {
         console.error(err);
       }
